@@ -1,7 +1,12 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { GIRI_EASE, MaskedText } from '../motion/MotionPrimitives';
+import { GIRI_EASE } from '../motion/MotionPrimitives';
+
+const HERO_LINE_1 = 'A new way to';
+const HERO_LINE_2 = 'experience';
+const HERO_LINE_3 = 'computing.';
+const FULL_HERO_TEXT = `${HERO_LINE_1}\n${HERO_LINE_2}\n${HERO_LINE_3}`;
 
 interface HeroSectionProps {
   onNavigate: (path: string) => void;
@@ -10,6 +15,31 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
+  const [typedCount, setTypedCount] = useState<number>(
+    reduceMotion ? FULL_HERO_TEXT.length : 0
+  );
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setTypedCount(FULL_HERO_TEXT.length);
+      return;
+    }
+
+    let current = 0;
+    const timer = window.setInterval(() => {
+      current += 1;
+      setTypedCount(current);
+      if (current >= FULL_HERO_TEXT.length) {
+        window.clearInterval(timer);
+      }
+    }, 36);
+
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
+
+  const visibleText = FULL_HERO_TEXT.slice(0, typedCount);
+  const [line1 = '', line2 = '', line3 = ''] = visibleText.split('\n');
+  const isTypingDone = typedCount >= FULL_HERO_TEXT.length;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -48,14 +78,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               </span>
             </motion.div>
 
-            <h1 className="font-display text-[2.5rem] sm:text-[3.35rem] lg:text-[3.85rem] font-semibold tracking-[-0.025em] leading-[1.08] text-giri-text">
-              <MaskedText delay={0.08}>A new way to</MaskedText>{' '}
-              <br />
-              <MaskedText delay={0.18}>experience</MaskedText>{' '}
-              <br />
-              <MaskedText delay={0.26} className="text-giri-accentText">
-                computing.
-              </MaskedText>
+            <h1
+              aria-label="A new way to experience computing."
+              className="font-display text-[2.5rem] sm:text-[3.35rem] lg:text-[3.85rem] font-semibold tracking-[-0.025em] leading-[1.08] text-giri-text min-h-[3.24em]"
+            >
+              <span aria-hidden="true">
+                <span>{line1}</span>
+                {typedCount > HERO_LINE_1.length && <br />}
+                <span>{line2}</span>
+                {typedCount > HERO_LINE_1.length + 1 + HERO_LINE_2.length && <br />}
+                <span className="text-giri-accentText">{line3}</span>
+                {!reduceMotion && !isTypingDone && (
+                  <span className="ml-1 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] bg-giri-accentText animate-pulse" />
+                )}
+              </span>
             </h1>
 
             <motion.p
