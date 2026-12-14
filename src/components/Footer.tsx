@@ -1,134 +1,128 @@
 import React from 'react';
-import { FOOTER_SECTIONS } from '../data/navigation';
-import { Shield, Terminal, ArrowUpRight } from 'lucide-react';
-import { GithubIcon } from './GithubIcon';
+import { ArrowUpRight } from 'lucide-react';
+import { FOOTER_COLUMNS } from '../data/navigation';
+import { RevealSection } from './motion/MotionPrimitives';
 
 interface FooterProps {
-  navigate: (path: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ navigate }) => {
-  return (
-    <footer className="relative bg-giri-surface/80 border-t border-giri-border mt-24 pt-16 pb-12 overflow-hidden">
-      {/* Subtle Ambient Radial Lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-gradient-to-b from-giri-blue/10 to-transparent blur-2xl pointer-events-none" />
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const handleInternalClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('http')) return;
+    e.preventDefault();
+    onNavigate(href);
+  };
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-giri-border">
-          {/* Brand Info & Tagline Column */}
-          <div className="lg:col-span-2 flex flex-col items-start gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-md overflow-hidden p-0.5 bg-giri-surface2 border border-giri-border flex items-center justify-center shadow-sm">
+  return (
+    <footer className="border-t border-giri-border bg-giri-bgSecondary theme-transition">
+      <div className="giri-container py-16 sm:py-20">
+        <RevealSection yOffset={20}>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+            {/* Brand Column */}
+            <div className="lg:col-span-5 space-y-5">
+              <a
+                href="/"
+                onClick={(e) => handleInternalClick(e, '/')}
+                className="group inline-flex items-center gap-3 rounded-lg"
+              >
                 <img
                   src="/logo/giri-os-icon.png"
-                  alt="Giri OS Official Emblem"
-                  width={40}
-                  height={40}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(37,99,235,0.25)]"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-lg tracking-wider text-giri-text">
-                  GIRI <span className="text-giri-violet">OS</span>
-                </span>
-                <span className="text-xs  tracking-widest text-giri-muted font-semibold">
-                  Genesis 0.1
-                </span>
-              </div>
-            </div>
-
-            <p className="text-xs font-bold tracking-widest text-giri-blue dark:text-cyan-400  mt-1">
-              ONE SYSTEM. INFINITE POSSIBILITIES.
-            </p>
-
-            <p className="text-xs text-giri-muted leading-relaxed max-w-sm">
-              An independent Linux-based operating system designed for refined simplicity, rock-solid Debian reliability, and high-performance computing without telemetry or clutter.
-            </p>
-
-            <div className="flex items-center gap-3 mt-2">
-              <a
-                href="https://github.com/abhinavgiri45/giri-os"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-giri-muted hover:text-giri-text px-3 py-1.5 rounded-full bg-giri-surface2 border border-giri-border hover:border-giri-blue/40 transition-all shadow-sm"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>OS Repo</span>
-                <ArrowUpRight className="w-3 h-3 text-giri-muted" />
+                <div>
+                  <span className="font-display text-xl font-bold tracking-tight text-giri-text">
+                    Giri <span className="text-giri-accentText">OS</span>
+                  </span>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-giri-muted">
+                    A new way to experience computing
+                  </p>
+                </div>
               </a>
 
-              <a
-                href="https://github.com/abhinavgiri45/giri-os-website"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-giri-muted hover:text-giri-text px-3 py-1.5 rounded-full bg-giri-surface2 border border-giri-border hover:border-giri-violet/40 transition-all shadow-sm"
-              >
-                <Terminal className="w-3.5 h-3.5" />
-                <span>Website Repo</span>
-                <ArrowUpRight className="w-3 h-3 text-giri-muted" />
-              </a>
+              <p className="max-w-md text-sm leading-relaxed text-giri-secondary">
+                An independently engineered, Debian 12-based Linux desktop operating system featuring
+                the Giri Space desktop shell, Giri GlassKit, and open-source architecture developed on
+                GitHub.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="https://github.com/abhinavgiri45/giri-os"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group giri-btn-secondary !min-h-[40px] !px-3.5 !py-2 !text-xs"
+                >
+                  <span>GitHub — Giri OS</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-giri-accentText transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href="/docs"
+                  onClick={(e) => handleInternalClick(e, '/docs')}
+                  className="giri-btn-secondary !min-h-[40px] !px-3.5 !py-2 !text-xs"
+                >
+                  <span>Documentation</span>
+                </a>
+              </div>
+            </div>
+
+            {/* 3 Clean Directory Columns */}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+              {FOOTER_COLUMNS.map((column) => (
+                <div key={column.title}>
+                  <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-giri-text">
+                    {column.title}
+                  </h2>
+                  <ul className="mt-4 space-y-2.5">
+                    {column.links.map((link) => (
+                      <li key={link.label}>
+                        {link.external ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-1 text-sm text-giri-muted transition-colors hover:text-giri-accentText"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowUpRight
+                              className="h-3 w-3 opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <a
+                            href={link.href}
+                            onClick={(e) => handleInternalClick(e, link.href)}
+                            className="inline-block text-sm text-giri-muted transition-all duration-200 hover:translate-x-0.5 hover:text-giri-accentText"
+                          >
+                            {link.label}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Categorized Link Sections */}
-          {FOOTER_SECTIONS.map((section) => (
-            <div key={section.title} className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold tracking-wider  text-giri-text/90">
-                {section.title}
-              </h3>
-              <ul className="flex flex-col gap-2">
-                {section.items.map((item) => (
-                  <li key={item.label}>
-                    {item.href.startsWith('http') ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-giri-muted hover:text-giri-blue dark:hover:text-cyan-400 transition-colors inline-flex items-center gap-1"
-                      >
-                        <span>{item.label}</span>
-                        <ArrowUpRight className="w-2.5 h-2.5 opacity-60" />
-                      </a>
-                    ) : (
-                      <button
-                        onClick={() => navigate(item.href)}
-                        className="text-xs text-giri-muted hover:text-giri-blue dark:hover:text-cyan-400 transition-colors text-left"
-                      >
-                        {item.label}
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Metadata & Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-giri-muted">
-          <div className="flex items-center gap-2 text-center sm:text-left">
-            <Shield className="w-3.5 h-3.5 text-giri-blue dark:text-cyan-400 shrink-0" />
-            <span>&copy; {new Date().getFullYear()} Giri OS Open Source Project. Released under the GNU General Public License v3.0 or later (GPL-3.0-or-later).</span>
+          {/* Bottom Copyright & Stack Statement */}
+          <div className="mt-14 flex flex-col gap-3 border-t border-giri-border pt-8 text-xs text-giri-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} Giri OS Project. System code licensed under{' '}
+              <span className="font-medium text-giri-text">GPL-3.0-or-later</span>.
+            </p>
+            <p className="font-mono text-[11px] text-giri-muted">
+              Built on Debian 12 Bookworm · Upstream Linux 6.1 LTS · x86_64
+            </p>
           </div>
-          <div className="flex items-center gap-4 flex-wrap justify-center">
-            <button onClick={() => navigate('/security')} className="hover:text-giri-text transition-colors">
-              Security & Privacy
-            </button>
-            <button onClick={() => navigate('/about')} className="hover:text-giri-text transition-colors">
-              About the Project
-            </button>
-            <a
-              href="https://github.com/abhinavgiri45/giri-os/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-giri-text transition-colors"
-            >
-              OS License
-            </a>
-          </div>
-        </div>
+        </RevealSection>
       </div>
     </footer>
   );

@@ -1,47 +1,57 @@
-export interface ChangelogRelease {
+export interface ChangelogEntry {
   version: string;
-  codename: string;
   date: string;
-  isLatest: boolean;
-  status: 'In Stabilization' | 'Released' | 'Archived';
+  tag: string;
+  status: string;
   summary: string;
-  newFeatures: string[];
-  improvements: string[];
-  fixes: string[];
-  knownIssues: string[];
+  highlights: string[];
+  commitRef: string;
 }
 
-export const GIRI_CHANGELOG: ChangelogRelease[] = [
+export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
-    version: '0.1',
-    codename: 'Genesis',
-    date: 'November 2026 (Active Development)',
-    isLatest: true,
-    status: 'In Stabilization',
-    summary: 'The inaugural milestone build of Giri OS, establishing the complete Debian 12 Bookworm live-build foundation, official orbital geometric visual branding, Plymouth boot engine, GRUB2 theme, and initial Giri Space desktop shell.',
-    newFeatures: [
-      'Giri Plymouth boot animation featuring pulsing orbital emblem with zero-flicker kernel handoff',
-      'High-resolution Giri GRUB2 theme with HiDPI display auto-scaling and electric cyan selection frames',
-      'Calamares graphical system installer with custom dark stylesheet and automated partitioning profiles',
-      'Giri Space desktop shell foundation featuring top telemetry panel and Openbox composited window manager',
-      'Giri Dock application manager with magnification and running task indicators',
-      '12 official 4K/UHD desktop wallpapers curated for the Giri color palette (Midnight Navy, Electric Blue, Violet)'
+    version: 'Native Phase 2 Foundations (v0.2.0-native)',
+    date: '2026-12-09',
+    tag: 'Phase 2 Standalone · CMake',
+    status: 'Merged on feature/genesis-stabilization',
+    summary:
+      'Introduced the standalone C17 and C++20/Qt 6 native engineering tree alongside unit tests, establishing typed hardware inspection and Giri GlassKit adaptive visual tokens for post-Genesis integration.',
+    highlights: [
+      'Added native/c/girihw (libgirihw) in C17 for sysfs, procfs, GPU, and battery capability probing',
+      'Added native/c/girisys (libgirisys) in C17 for D-Bus, audio, and X11 helpers',
+      'Added native/cpp/giri-glass (Giri GlassKit) on C++20 & Qt 6 with Full, Restrained, and SolidFallback tiers',
+      'Configured root CMakeLists.txt (GiriOSNative v0.2.0) and GoogleTest suite in native/tests/',
     ],
-    improvements: [
-      'Configured Debian 12 (Bookworm) live-build hooks with squashfs xz compression for optimized ISO footprint',
-      'Hardened base system packages with essential networking tools (NetworkManager, wpa_supplicant)',
-      'Pre-configured font rendering with Subpixel geometry and anti-aliasing for Inter and JetBrains Mono',
-      'VirtualBox Guest Additions integration hook for automatic resolution scaling on virtual machines'
+    commitRef: '1f9675c',
+  },
+  {
+    version: 'Genesis 0.1 Stabilization Updates',
+    date: '2026-11-18',
+    tag: 'ISO Pipeline & Session Hardening',
+    status: 'In Active Stabilization',
+    summary:
+      'Resolved bootloader hybrid image flags, Plymouth DRM handoff behavior, and X11 session recovery loops inside the Debian 12 live-build configuration.',
+    highlights: [
+      'Configured hybrid UEFI + BIOS syslinux bootloader generation in live-build auto/config',
+      'Added Plymouth DRM release override to prevent display server lock contention at handoff',
+      'Introduced fail-safe Openbox / Giri Space crash recovery supervision',
+      'Cleaned dangling bootloader symlinks during SquashFS/ISO staging',
     ],
-    fixes: [
-      'Resolved Plymouth splash resolution tearing on UEFI systems with non-standard aspect ratios',
-      'Corrected Calamares branding module configuration paths during live chroot execution',
-      'Fixed Openbox window decoration borders for seamless visual harmony with dark panel applets'
+    commitRef: '031b6ca / a320816',
+  },
+  {
+    version: 'Giri OS 0.1 Genesis Foundation',
+    date: 'Development Baseline',
+    tag: 'Genesis 0.1 Base Architecture',
+    status: 'Internal Testing',
+    summary:
+      'Established the Debian 12 Bookworm (Linux 6.1 LTS, x86_64) distribution skeleton, official Giri OS visual branding, Giri Space Python shell, Giri Store, and compatibility prototypes.',
+    highlights: [
+      'Built Debian 12 Bookworm live-build tree with GRUB2 HiDPI and Plymouth visual assets',
+      'Implemented initial Giri Space top bar, floating dock, launcher, quick settings, clock popover, Giri Files, and lock screen',
+      'Built initial Giri Store catalog and experimental Giri Bridge / Giri Mobile prototypes',
+      'Integrated Calamares and custom Giri Installer / OOBE visual templates',
     ],
-    knownIssues: [
-      'Application launcher search index is currently undergoing optimization for sub-5ms latency; certain desktop entries require manual shell execution.',
-      'Multi-monitor configurations require xrandr configuration persistence in ~/.xprofile on specific legacy GPUs.',
-      'ISO image is currently undergoing stabilization audits on branch `feature/genesis-stabilization` and is not yet published for production downloads.'
-    ]
-  }
+    commitRef: 'feature/genesis-stabilization',
+  },
 ];

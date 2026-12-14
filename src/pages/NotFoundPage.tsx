@@ -1,64 +1,59 @@
 import React from 'react';
-import { Home, BookOpen, Layers, Download, Compass } from 'lucide-react';
+import { BookOpen, Home, Layers, Terminal } from 'lucide-react';
+import { RevealSection } from '../components/motion/MotionPrimitives';
 
 interface NotFoundPageProps {
-  navigate: (path: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const NotFoundPage: React.FC<NotFoundPageProps> = ({ navigate }) => {
+export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-32 pb-24 flex items-center justify-center min-h-[75vh]">
-      <div className="max-w-xl mx-auto px-4 text-center">
-        <div className="w-16 h-16 rounded-md bg-giri-blue/10 text-giri-blue dark:text-cyan-400 border border-giri-blue/25 flex items-center justify-center mx-auto mb-6 shadow-sm dark:shadow-glow">
-          <Compass className="w-8 h-8 animate-spin" style={{ animationDuration: '12s' }} />
-        </div>
-
-        <span className="text-xs font-mono font-bold text-giri-blue dark:text-cyan-400  tracking-widest">
-          Error 404 &bull; Locus Not Found
-        </span>
-
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-giri-text mt-3 mb-4">
-          Page Does Not Exist
+    <section className="flex min-h-[70vh] items-center justify-center bg-giri-bg py-20 theme-transition">
+      <RevealSection className="giri-container max-w-xl text-center">
+        <span className="giri-eyebrow">Error 404 · Route Not Found</span>
+        <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-giri-text">
+          Page Not Found
         </h1>
-
-        <p className="text-sm text-giri-muted leading-relaxed max-w-md mx-auto mb-8">
-          The requested path does not map to any active Giri OS system portal, documentation guide, or release specification.
+        <p className="mt-4 text-sm sm:text-base leading-relaxed text-giri-secondary">
+          The requested path does not match any active Giri OS product page,
+          documentation article, or engineering portal.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
-            onClick={() => navigate('/')}
-            className="aureon-button text-xs py-2.5 px-5 flex items-center gap-2"
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="giri-btn-primary"
           >
-            <Home className="w-3.5 h-3.5" />
-            <span>Return to Overview</span>
+            <Home className="h-4 w-4" aria-hidden="true" />
+            <span>Return Home</span>
           </button>
-
           <button
-            onClick={() => navigate('/docs')}
-            className="umbra-button text-xs py-2.5 px-5 flex items-center gap-2"
+            type="button"
+            onClick={() => onNavigate('/features')}
+            className="giri-btn-secondary"
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Documentation</span>
-          </button>
-
-          <button
-            onClick={() => navigate('/features')}
-            className="umbra-button text-xs py-2.5 px-5 flex items-center gap-2"
-          >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="h-4 w-4" aria-hidden="true" />
             <span>Features</span>
           </button>
-
           <button
-            onClick={() => navigate('/downloads')}
-            className="umbra-button text-xs py-2.5 px-5 flex items-center gap-2"
+            type="button"
+            onClick={() => onNavigate('/docs')}
+            className="giri-btn-secondary"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Downloads</span>
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <span>Documentation</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('/downloads')}
+            className="giri-btn-secondary"
+          >
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+            <span>Release Status</span>
           </button>
         </div>
-      </div>
-    </div>
+      </RevealSection>
+    </section>
   );
 };

@@ -9,48 +9,35 @@ export default {
     extend: {
       colors: {
         giri: {
-          navy: 'rgb(var(--color-bg-primary) / <alpha-value>)',
-          surface: 'rgb(var(--color-bg-surface) / <alpha-value>)',
-          surface2: 'rgb(var(--color-bg-surface2) / <alpha-value>)',
-          surface3: 'rgb(var(--color-bg-surface3) / <alpha-value>)',
-          border: 'rgb(var(--color-border) / <alpha-value>)',
-          'border-light': 'rgba(15, 23, 42, 0.08)',
-          blue: '#2563EB',
-          'blue-vivid': '#0066FF',
+          bg: 'var(--giri-bg)',
+          bgSecondary: 'var(--giri-bg-secondary)',
+          surface: 'var(--giri-surface)',
+          surfaceSubtle: 'var(--giri-surface-subtle)',
+          surfaceElevated: 'var(--giri-surface-elevated)',
+          border: 'var(--giri-border)',
+          borderStrong: 'var(--giri-border-strong)',
+          text: 'var(--giri-text)',
+          secondary: 'var(--giri-text-secondary)',
+          muted: 'var(--giri-muted)',
+          accent: 'var(--giri-accent)',
+          accentHover: 'var(--giri-accent-hover)',
+          accentText: 'var(--giri-accent-text)',
           cyan: '#06B6D4',
-          'cyan-vivid': '#00D2FF',
-          violet: '#8B5CF6',
-          'violet-vivid': '#7928CA',
-          magenta: '#A855F7',
-          muted: 'rgb(var(--color-text-muted) / <alpha-value>)',
-          text: 'rgb(var(--color-text-primary) / <alpha-value>)'
+          cyanBright: 'var(--giri-accent-text)',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Space Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
-      animation: {
-        'pulse-subtle': 'pulseSubtle 4s ease-in-out infinite',
-        'glow-flow': 'glowFlow 8s linear infinite',
-        'float': 'float 6s ease-in-out infinite',
+      maxWidth: {
+        'prose-editorial': '65ch',
       },
-      keyframes: {
-        pulseSubtle: {
-          '0%, 100%': { opacity: '0.6' },
-          '50%': { opacity: '1' },
-        },
-        glowFlow: {
-          '0%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-          '100%': { backgroundPosition: '0% 50%' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-        }
+      transitionTimingFunction: {
+        'editorial': 'cubic-bezier(0.22, 1, 0.36, 1)',
       }
     },
   },
   plugins: [],
-}
+};

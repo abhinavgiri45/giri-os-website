@@ -1,187 +1,106 @@
-import React, { useState } from 'react';
-import { GIRI_STATUS_DATA, RECENT_COMMITS, TRACKED_BUGS } from '../data/status';
-import { 
-  Activity, 
-  GitBranch, 
-  AlertTriangle, 
-  Cpu, 
-  ExternalLink, 
-  ShieldCheck, 
-  Server,
-  RefreshCw
-} from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { SYSTEM_STATUS_MATRIX, VERIFIED_COMMITS } from '../data/status';
+import { PageHeader } from '../components/PageHeader';
+import { StatusBadge, BadgeTone } from '../components/StatusBadge';
+import { RevealSection } from '../components/motion/MotionPrimitives';
 
-export const StatusPage: React.FC = () => {
-  const s = GIRI_STATUS_DATA;
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [lastRefreshed, setLastRefreshed] = useState<string>('Just now');
+interface StatusPageProps {
+  onNavigate: (path: string) => void;
+}
 
-  const handleRefresh = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-      setLastRefreshed(new Date().toLocaleTimeString());
-    }, 600);
-  };
+const STATE_TONE: Record<string, BadgeTone> = {
+  Stabilizing: 'cyan',
+  'Compiled Standalone': 'blue',
+  Experimental: 'amber',
+  'Inactive on ISO': 'slate',
+};
 
+export const StatusPage: React.FC<StatusPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div className="max-w-3xl">
-            <span className="text-xs font-semibold tracking-widest text-giri-blue dark:text-cyan-400 ">
-              Runtime Telemetry
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-giri-text mt-2">
-              Development Status Dashboard
-            </h1>
-            <p className="mt-4 text-base text-giri-muted leading-relaxed">
-              Real-time tracking of active operating system milestones, branch states, virtualization test passes, and open bug triage.
-            </p>
-          </div>
+    <div className="bg-giri-bg theme-transition">
+      <PageHeader
+        eyebrow="Engineering Telemetry Ledger"
+        title="Subsystem Readiness & Status"
+        description="Real component readiness verified against abhinavgiri45/giri-os (feature/genesis-stabilization), free of fabricated uptime gauges or mock health checks."
+        badgeText="Active Stabilization"
+        badgeTone="cyan"
+        onNavigate={onNavigate}
+        actions={
+          <a
+            href="https://github.com/abhinavgiri45/giri-os/commits/feature/genesis-stabilization"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group giri-btn-secondary"
+          >
+            <span>Inspect GitHub Commits</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
+        }
+      />
 
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="text-xs text-giri-muted font-mono">
-              Updated: {lastRefreshed}
-            </span>
-            <button
-              onClick={handleRefresh}
-              disabled={isRefreshing}
-              className="umbra-button text-xs py-2 px-3.5 flex items-center gap-1.5 hover:scale-105 hover:shadow-lg"
-              aria-label="Refresh telemetry data"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 text-giri-blue dark:text-cyan-400 ${isRefreshing ? 'animate-spin' : ''}`} />
-              <span>Refresh</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Core Status Matrix Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <div className="glass-card p-6 rounded-md border border-giri-border">
-            <span className="text-xs font-medium text-giri-muted flex items-center gap-1.5 mb-2">
-              <Activity className="w-4 h-4 text-giri-blue dark:text-cyan-400" />
-              <span>Current Milestone</span>
-            </span>
-            <div className="text-lg font-bold text-giri-text">{s.currentMilestone}</div>
-            <div className="text-xs text-giri-blue dark:text-cyan-300 font-mono mt-1">{s.milestonePhase}</div>
-          </div>
-
-          <div className="glass-card p-6 rounded-md border border-giri-border">
-            <span className="text-xs font-medium text-giri-muted flex items-center gap-1.5 mb-2">
-              <GitBranch className="w-4 h-4 text-emerald-500" />
-              <span>Active Branch</span>
-            </span>
-            <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400 truncate">
-              {s.activeBranch}
-            </div>
-            <div className="text-xs text-giri-muted mt-1">Under Continuous Audit</div>
-          </div>
-
-          <div className="glass-card p-6 rounded-md border border-giri-border">
-            <span className="text-xs font-medium text-giri-muted flex items-center gap-1.5 mb-2">
-              <Server className="w-4 h-4 text-giri-blue" />
-              <span>VM Test Status</span>
-            </span>
-            <div className="text-lg font-bold text-giri-text">Verified Pass</div>
-            <div className="text-xs text-giri-blue dark:text-blue-300 mt-1">{s.vmTestingStatus}</div>
-          </div>
-
-          <div className="glass-card p-6 rounded-md border border-giri-border">
-            <span className="text-xs font-medium text-giri-muted flex items-center gap-1.5 mb-2">
-              <Cpu className="w-4 h-4 text-giri-violet" />
-              <span>Kernel & Base</span>
-            </span>
-            <div className="text-sm font-bold text-giri-text truncate">Linux 6.1 LTS</div>
-            <div className="text-xs text-giri-muted mt-1">{s.baseDistro}</div>
-          </div>
-        </div>
-
-        {/* Deep Telemetry Breakdown */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          {/* Recent Verified Commits */}
-          <div className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border border-giri-border">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-giri-border">
-              <h2 className="text-base font-bold text-giri-text flex items-center gap-2">
-                <GitBranch className="w-4 h-4 text-giri-blue dark:text-cyan-400" />
-                <span>Recent Repository Commits</span>
+      <section className="py-16 sm:py-24 bg-giri-bgSecondary theme-transition">
+        <div className="giri-container space-y-12">
+          <RevealSection>
+            <div className="giri-panel p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-bold text-giri-text">
+                Component Maturity Matrix
               </h2>
-              <a
-                href="https://github.com/abhinavgiri45/giri-os/commits/feature/genesis-stabilization"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-giri-blue dark:text-cyan-400 hover:text-giri-text flex items-center gap-1"
-              >
-                <span>Full Git Log</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
+              <p className="mt-2 text-sm text-giri-muted">
+                Distinguishes active ISO runtime components from standalone Phase 2 C/Qt builds and experimental prototypes.
+              </p>
 
-            <div className="space-y-4">
-              {RECENT_COMMITS.map((c) => (
-                <div
-                  key={c.hash}
-                  className="p-4 rounded-md bg-giri-surface border border-giri-border flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                >
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono text-xs px-2 py-0.5 rounded bg-black/5 dark:bg-black/50 text-giri-blue dark:text-cyan-400">
-                        {c.hash}
-                      </span>
-                      <span className="text-xs font-mono text-giri-muted">{c.branch}</span>
-                    </div>
-                    <p className="text-xs text-giri-text">{c.message}</p>
-                  </div>
-                  <span className="text-xs text-giri-muted font-mono shrink-0">{c.date}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Tracked Issues & Audit Status */}
-          <div className="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-3xl border border-giri-border flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-giri-border">
-                <h2 className="text-base font-bold text-giri-text flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-500" />
-                  <span>Active Bug Triage ({TRACKED_BUGS.length})</span>
-                </h2>
-                <span className="text-xs text-giri-muted font-mono">Audited: {s.lastAuditDate}</span>
-              </div>
-
-              <div className="space-y-3">
-                {TRACKED_BUGS.map((bug) => (
+              <div className="mt-6 divide-y divide-giri-border">
+                {SYSTEM_STATUS_MATRIX.map((row) => (
                   <div
-                    key={bug.id}
-                    className="p-3.5 rounded-md bg-giri-surface border border-giri-border space-y-1.5"
+                    key={row.name}
+                    className="grid grid-cols-1 gap-3 py-4 lg:grid-cols-12 lg:items-center"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-amber-500">{bug.id}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/30">
-                        {bug.severity}
-                      </span>
+                    <div className="lg:col-span-4">
+                      <h3 className="font-display text-base font-semibold text-giri-text">
+                        {row.name}
+                      </h3>
+                      <span className="font-mono text-[11px] text-giri-muted">{row.scope}</span>
                     </div>
-                    <div className="text-xs font-semibold text-giri-text">{bug.component}</div>
-                    <p className="text-xs text-giri-muted leading-relaxed">{bug.description}</p>
-                    <div className="text-xs font-mono text-giri-blue dark:text-cyan-300 pt-1">
-                      Status: {bug.status}
+                    <div className="lg:col-span-3">
+                      <StatusBadge tone={STATE_TONE[row.state] || 'cyan'} text={row.state} />
+                    </div>
+                    <p className="lg:col-span-5 text-sm text-giri-secondary">{row.notes}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </RevealSection>
+
+          <RevealSection delay={0.08}>
+            <div className="giri-panel p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-bold text-giri-text">
+                Recent Verified Commits (abhinavgiri45/giri-os)
+              </h2>
+
+              <div className="mt-6 divide-y divide-giri-border">
+                {VERIFIED_COMMITS.map((commit) => (
+                  <div
+                    key={commit.hash}
+                    className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      <code className="rounded border border-giri-border bg-giri-surfaceSubtle px-2 py-0.5 font-mono text-xs text-giri-accentText">
+                        {commit.hash}
+                      </code>
+                      <span className="text-sm font-medium text-giri-text">{commit.message}</span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0 font-mono text-xs text-giri-muted">
+                      <span>{commit.area}</span>
+                      <span>{commit.date}</span>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-
-            <div className="mt-6 p-4 rounded-md bg-giri-blue/5 border border-giri-blue/20 text-xs text-giri-muted">
-              <div className="flex items-center gap-2 text-giri-blue dark:text-cyan-300 font-semibold mb-1">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Runtime Honesty Guarantee</span>
-              </div>
-              Build status reports represent verified automated test passes. Successful compilation does not prove complete bare-metal driver compatibility.
-            </div>
-          </div>
+          </RevealSection>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

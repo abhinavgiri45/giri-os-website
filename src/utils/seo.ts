@@ -1,676 +1,312 @@
-/**
- * GIRI OS OFFICIAL WEBSITE — ADVANCED SEO & STRUCTURED DATA ENGINE
- * 
- * Provides centralized metadata, Open Graph tags, Twitter cards, canonical URLs,
- * and Schema.org JSON-LD structured data for every route and documentation article.
- */
+import { HOME_FAQS } from '../data/faqs';
 
-export interface PageSeoData {
+export const SITE_ORIGIN = 'https://giri-os.pages.dev';
+export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
+
+export interface RouteSeoConfig {
+  path: string;
   title: string;
   description: string;
   keywords: string;
-  canonical: string;
-  ogType: 'website' | 'article';
-  ogImage: string;
-  structuredData: object;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  schema: Record<string, unknown>;
 }
 
-export const SITE_ORIGIN = 'https://giri-os.pages.dev';
-export const SITE_NAME = 'Giri OS';
-export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/logo/giri-os-logo.svg`;
-export const GITHUB_REPO_URL = 'https://github.com/abhinavgiri45/giri-os';
+const PERSON_REF = { '@id': `${SITE_ORIGIN}/#abhinav-giri` };
+const ORG_REF = { '@id': `${SITE_ORIGIN}/#organization` };
+const WEBSITE_REF = { '@id': `${SITE_ORIGIN}/#website` };
+const SOFTWARE_REF = { '@id': `${SITE_ORIGIN}/#software` };
 
-/**
- * Global Schema.org definitions
- */
-export const PERSON_SCHEMA = {
-  '@type': 'Person',
-  '@id': `${SITE_ORIGIN}/#founder`,
-  name: 'Abhinav Giri',
-  jobTitle: 'Founder & Lead Architect'
-};
+const BASE_ENTITIES = [
+  {
+    '@type': 'Person',
+    '@id': `${SITE_ORIGIN}/#abhinav-giri`,
+    name: 'Abhinav Giri',
+    jobTitle: 'Founder & Lead Architect',
+    url: `${SITE_ORIGIN}/about`,
+    sameAs: ['https://github.com/abhinavgiri45'],
+    worksFor: ORG_REF,
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${SITE_ORIGIN}/#organization`,
+    name: 'Giri OS',
+    url: `${SITE_ORIGIN}/`,
+    logo: `${SITE_ORIGIN}/logo/giri-os-icon.png`,
+    founder: PERSON_REF,
+    sameAs: [
+      'https://github.com/abhinavgiri45/giri-os',
+      'https://github.com/abhinavgiri45/giri-os-website',
+    ],
+    description:
+      'Independent open-source engineering project building Giri OS, a Debian 12-based Linux desktop operating system featuring Giri Space and Giri GlassKit.',
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_ORIGIN}/#website`,
+    url: `${SITE_ORIGIN}/`,
+    name: 'Giri OS',
+    description: 'Official website for Giri OS — A new way to experience computing.',
+    publisher: ORG_REF,
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE_ORIGIN}/#software`,
+    name: 'Giri OS',
+    operatingSystem: 'Debian 12 Bookworm (Linux 6.1 LTS, x86_64)',
+    applicationCategory: 'OperatingSystem',
+    softwareVersion: '0.1 Genesis (Active Stabilization)',
+    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    author: PERSON_REF,
+    url: `${SITE_ORIGIN}/`,
+    downloadUrl: `${SITE_ORIGIN}/downloads`,
+    screenshot: `${SITE_ORIGIN}/screenshots/os/giri-space-desktop.webp`,
+    description:
+      'Giri OS is an independently engineered, Debian-based Linux desktop operating system featuring the Giri Space desktop environment and an open application ecosystem.',
+  },
+];
 
-export const ORGANIZATION_SCHEMA = {
-  '@type': 'Organization',
-  '@id': `${SITE_ORIGIN}/#organization`,
-  name: 'Giri OS',
-  url: SITE_ORIGIN,
-  logo: `${SITE_ORIGIN}/logo/giri-os-logo.svg`,
-  sameAs: [
-    GITHUB_REPO_URL,
-    'https://github.com/abhinavgiri45/giri-os-website'
-  ],
-  founder: { '@id': `${SITE_ORIGIN}/#founder` }
-};
+function makeSubpageSchema(path: string, title: string, description: string, breadcrumbLabel: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...BASE_ENTITIES,
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_ORIGIN}${path}#webpage`,
+        url: `${SITE_ORIGIN}${path}`,
+        name: title,
+        description,
+        isPartOf: WEBSITE_REF,
+        about: SOFTWARE_REF,
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: breadcrumbLabel, item: `${SITE_ORIGIN}${path}` },
+          ],
+        },
+      },
+    ],
+  };
+}
 
-
-export const WEBSITE_SCHEMA = {
-  '@type': 'WebSite',
-  '@id': `${SITE_ORIGIN}/#website`,
-  url: SITE_ORIGIN,
-  name: 'Giri OS Official Website',
-  description: 'Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.',
-  publisher: { '@id': `${SITE_ORIGIN}/#organization` },
-  inLanguage: 'en-US'
-};
-
-export const SOFTWARE_APPLICATION_SCHEMA = {
-  '@type': 'SoftwareApplication',
-  '@id': `${SITE_ORIGIN}/#software`,
-  name: 'Giri OS',
-  operatingSystem: 'Linux',
-  applicationCategory: 'OperatingSystem',
-  softwareVersion: '0.1 Genesis',
-  description: 'An independent Linux-based operating system built upon Debian 12 Bookworm, Linux 6.1 LTS, and the Giri Space desktop shell.',
-  url: SITE_ORIGIN,
-  license: 'https://opensource.org/licenses/MIT',
-  publisher: { '@id': `${SITE_ORIGIN}/#organization` },
-  offers: {
-    '@type': 'Offer',
-    price: '0.00',
-    priceCurrency: 'USD'
-  }
-};
-
-/**
- * Route-specific metadata registry
- */
-export const ROUTE_SEO: Record<string, PageSeoData> = {
+export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
   '/': {
-    title: 'Giri OS — An Independent Linux Operating System',
-    description: 'Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.',
-    keywords: 'Giri OS, Giri Operating System, Giri OS Linux, Giri OS official website, Giri Space, Debian Linux, lightweight OS, open-source operating system',
-    canonical: `${SITE_ORIGIN}/`,
-    ogType: 'website',
+    path: '/',
+    title: 'Giri OS — A New Way to Experience Computing',
+    description:
+      'Giri OS is an independently engineered, Debian 12-based Linux desktop operating system featuring the Giri Space desktop environment, Giri GlassKit, and an open application ecosystem.',
+    keywords: 'Giri OS, Linux desktop operating system, Debian 12 Bookworm, Giri Space, Giri GlassKit, open source OS',
     ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
+    schema: {
       '@context': 'https://schema.org',
       '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        WEBSITE_SCHEMA,
-        SOFTWARE_APPLICATION_SCHEMA,
+        ...BASE_ENTITIES,
         {
           '@type': 'WebPage',
           '@id': `${SITE_ORIGIN}/#webpage`,
           url: `${SITE_ORIGIN}/`,
-          name: 'Giri OS — Official Website',
-          description: 'Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-          about: { '@id': `${SITE_ORIGIN}/#software` }
-        }
-      ]
-    }
-  },
-  '/products/giri-bridge': {
-    title: 'Giri Bridge — Application Compatibility Platform | Giri OS',
-    description: 'Giri Bridge is the application compatibility platform of Giri OS, bringing supported desktop applications into one integrated computing experience via Wine and DXVK.',
-    keywords: 'Giri Bridge, Giri OS, desktop application compatibility, Wine staging, DXVK, prefix isolation, EXE MSI on Linux',
-    canonical: `${SITE_ORIGIN}/products/giri-bridge`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        SOFTWARE_APPLICATION_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_ORIGIN}/#products` },
-            { '@type': 'ListItem', position: 3, name: 'Giri Bridge', item: `${SITE_ORIGIN}/products/giri-bridge` }
-          ]
-        },
-        {
-          '@type': 'Product',
-          name: 'Giri Bridge',
-          description: 'Giri Bridge is the application compatibility platform of Giri OS, designed to bring supported desktop applications into one integrated computing experience.',
-          category: 'SoftwareApplication',
-          offers: {
-            '@type': 'Offer',
-            price: '0.00',
-            priceCurrency: 'USD'
-          }
-        }
-      ]
-    }
-  },
-  '/products/giri-mobile': {
-    title: 'Giri Mobile — Integrated Mobile Application Runtime | Giri OS',
-    description: 'Giri Mobile brings supported mobile applications to the Giri OS desktop through an integrated application runtime with Giri Smart Input Mapping.',
-    keywords: 'Giri Mobile, Giri OS, mobile app runtime, APK on desktop, Waydroid container, Giri Smart Input Mapping, keymap daemon',
-    canonical: `${SITE_ORIGIN}/products/giri-mobile`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        SOFTWARE_APPLICATION_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_ORIGIN}/#products` },
-            { '@type': 'ListItem', position: 3, name: 'Giri Mobile', item: `${SITE_ORIGIN}/products/giri-mobile` }
-          ]
-        },
-        {
-          '@type': 'Product',
-          name: 'Giri Mobile',
-          description: 'Giri Mobile brings supported mobile applications to the Giri OS desktop through an integrated application runtime.',
-          category: 'SoftwareApplication',
-          offers: {
-            '@type': 'Offer',
-            price: '0.00',
-            priceCurrency: 'USD'
-          }
-        }
-      ]
-    }
-  },
-  '/products/giri-store': {
-    title: 'Giri Store — Unified Application Marketplace | Giri OS',
-    description: 'Giri Store is the unified application marketplace of Giri OS, designed to help users discover, install and manage applications through one interface.',
-    keywords: 'Giri Store, Giri OS, application marketplace, Debian APT, Flatpak, Flathub, package manager, zero telemetry',
-    canonical: `${SITE_ORIGIN}/products/giri-store`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        SOFTWARE_APPLICATION_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_ORIGIN}/#products` },
-            { '@type': 'ListItem', position: 3, name: 'Giri Store', item: `${SITE_ORIGIN}/products/giri-store` }
-          ]
-        },
-        {
-          '@type': 'Product',
-          name: 'Giri Store',
-          description: 'Giri Store is the unified application marketplace of Giri OS, designed to help users discover, install and manage applications through one interface.',
-          category: 'SoftwareApplication',
-          offers: {
-            '@type': 'Offer',
-            price: '0.00',
-            priceCurrency: 'USD'
-          }
-        }
-      ]
-    }
-  },
-  '/features': {
-    title: 'Giri OS Features & Desktop Subsystems | Official Architecture Guide',
-    description: 'Explore the modular architecture and desktop components of Giri OS: Giri Space shell, Giri Dock, Openbox window manager, live session, and zero telemetry.',
-    keywords: 'Giri OS features, Giri Space, Linux desktop environment, lightweight window manager, Giri Dock, Linux subsystems, Giri OS capabilities',
-    canonical: `${SITE_ORIGIN}/features`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Features', item: `${SITE_ORIGIN}/features` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/features#webpage`,
-          url: `${SITE_ORIGIN}/features`,
-          name: 'Giri OS Features & Desktop Subsystems',
-          description: 'Explore the modular architecture and desktop components of Giri OS: Giri Space shell, Giri Dock, Openbox window manager, live session, and zero telemetry.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
-  },
-  '/features/application-ecosystem': {
-    title: 'Giri OS — One OS. Three Worlds. | Application Ecosystem',
-    description: 'Discover the three original application products of Giri OS: Giri Bridge, Giri Mobile, and Giri Store, unified in one powerful desktop experience.',
-    keywords: 'Giri OS, One OS Three Worlds, Giri Bridge, Giri Mobile, Giri Store, application compatibility, mobile runtime, Linux marketplace',
-    canonical: `${SITE_ORIGIN}/features/application-ecosystem`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        SOFTWARE_APPLICATION_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Features', item: `${SITE_ORIGIN}/features` },
-            { '@type': 'ListItem', position: 3, name: 'Application Ecosystem', item: `${SITE_ORIGIN}/features/application-ecosystem` }
-          ]
-        },
-        {
-          '@type': 'TechArticle',
-          '@id': `${SITE_ORIGIN}/features/application-ecosystem#article`,
-          url: `${SITE_ORIGIN}/features/application-ecosystem`,
-          name: 'ONE OS. THREE WORLDS — Giri OS Unified Application Ecosystem',
-          headline: 'Giri OS Three-Product Ecosystem Architecture',
-          description: 'Comprehensive technical documentation detailing how Giri OS brings together Giri Bridge, Giri Mobile, and Giri Store with prefix isolation, containerization, and smart input mapping.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-          about: { '@id': `${SITE_ORIGIN}/#software` }
-        }
-      ]
-    }
-  },
-  '/editions': {
-    title: 'Giri OS Editions & System Specifications | Standard, Dev & Cloud',
-    description: 'Compare official Giri OS editions: Standard Desktop, Developer Workstation, and Cloud/Server. Check hardware specifications and resource requirements.',
-    keywords: 'Giri OS editions, Giri OS system requirements, Linux editions, developer workstation Linux, lightweight desktop OS, Giri OS specs',
-    canonical: `${SITE_ORIGIN}/editions`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Editions', item: `${SITE_ORIGIN}/editions` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/editions#webpage`,
-          url: `${SITE_ORIGIN}/editions`,
-          name: 'Giri OS Editions & System Specifications',
-          description: 'Compare official Giri OS editions: Standard Desktop, Developer Workstation, and Cloud/Server.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
-  },
-  '/gallery': {
-    title: 'Giri OS Gallery, 4K Wallpapers & Desktop Visuals | Official',
-    description: 'Browse official Giri OS screenshots, Plymouth boot splash animations, GRUB themes, and download 12 high-resolution 4K desktop wallpapers.',
-    keywords: 'Giri OS wallpapers, 4K Linux wallpapers, Giri OS screenshots, Plymouth theme, GRUB theme, Linux desktop aesthetic',
-    canonical: `${SITE_ORIGIN}/gallery`,
-    ogType: 'website',
-    ogImage: `${SITE_ORIGIN}/wallpapers/giri-origin.png`,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Gallery', item: `${SITE_ORIGIN}/gallery` }
-          ]
-        },
-        {
-          '@type': 'ImageGallery',
-          '@id': `${SITE_ORIGIN}/gallery#gallery`,
-          url: `${SITE_ORIGIN}/gallery`,
-          name: 'Giri OS Visual Gallery and 4K Wallpapers',
-          description: 'High-resolution wallpapers, screenshots, Plymouth boot splash, and GRUB themes for Giri OS.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
-  },
-  '/downloads': {
-    title: 'Download Giri OS ISO & Verification Checksums | Official Release',
-    description: 'Official download portal for Giri OS 0.1 Genesis ISO images. Verify SHA-256 cryptographic checksums, system requirements, and VirtualBox test guides.',
-    keywords: 'Giri OS download, download Giri OS ISO, Giri OS Genesis 0.1, Linux ISO download, Giri OS sha256 checksum, Giri OS system requirements',
-    canonical: `${SITE_ORIGIN}/downloads`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        SOFTWARE_APPLICATION_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Downloads', item: `${SITE_ORIGIN}/downloads` }
-          ]
+          name: 'Giri OS — A New Way to Experience Computing',
+          isPartOf: WEBSITE_REF,
+          about: SOFTWARE_REF,
+          description:
+            'Official product and engineering site for Giri OS — an independently engineered, Debian-based Linux desktop operating system.',
         },
         {
           '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'Where can I download Giri OS 0.1 Genesis?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Official ISO releases will be published to GitHub Releases once the Genesis 0.1 stabilization phase completes. Development builds are actively tested on branch feature/genesis-stabilization.'
-              }
+          '@id': `${SITE_ORIGIN}/#faq`,
+          mainEntity: HOME_FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
             },
-            {
-              '@type': 'Question',
-              name: 'How do I verify the integrity of the Giri OS ISO download?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Compare the calculated SHA-256 hash using the command "sha256sum -c giri-os-0.1-genesis-amd64.iso.sha256" against the published checksum.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'What are the minimum system requirements for Giri OS?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Giri OS requires a 64-bit x86 dual-core processor (1.8 GHz+), 2 GB RAM (under 350MB idle usage), 20 GB free disk space, and UEFI or BIOS support.'
-              }
-            }
-          ]
-        }
-      ]
-    }
+          })),
+        },
+      ],
+    },
+  },
+  '/features': {
+    path: '/features',
+    title: 'Features & Architecture Matrix — Giri OS',
+    description:
+      'Inspect every verified Giri OS subsystem across Giri Space, Phase 2 C17/C++20/Qt 6 GlassKit, Giri Store, experimental compatibility tools, and Debian live-build.',
+    keywords: 'Giri OS features, Giri Space, Giri GlassKit, libgirihw, Debian 12 desktop architecture',
+    schema: makeSubpageSchema('/features', 'Features & Architecture Matrix — Giri OS', 'Verified subsystem maturity across Giri OS.', 'Features'),
+  },
+  '/features/application-ecosystem': {
+    path: '/features/application-ecosystem',
+    title: 'Application Ecosystem — Giri OS',
+    description:
+      'Explore Giri Store (Debian APT + Flatpak), experimental Giri Bridge Wine prefixes, and early-stage Giri Mobile Waydroid research.',
+    keywords: 'Giri Store, Giri Bridge, Giri Mobile, Linux app ecosystem, APT Flatpak Wine',
+    schema: makeSubpageSchema('/features/application-ecosystem', 'Application Ecosystem — Giri OS', 'Software delivery and compatibility layers in Giri OS.', 'Application Ecosystem'),
+  },
+  '/products/giri-store': {
+    path: '/products/giri-store',
+    title: 'Giri Store — Unified APT & Flatpak Catalog | Giri OS',
+    description:
+      'Giri Store provides a quiet graphical front-end for native Debian APT packages and Flatpak applications without promotional clutter or telemetry.',
+    keywords: 'Giri Store, Linux software center, Debian APT GUI, Flatpak installer',
+    schema: makeSubpageSchema('/products/giri-store', 'Giri Store — Giri OS', 'Unified native package discovery for Giri OS.', 'Giri Store'),
+  },
+  '/products/giri-bridge': {
+    path: '/products/giri-bridge',
+    title: 'Giri Bridge — Wine Prefix Manager | Giri OS',
+    description:
+      'Experimental Wine compatibility manager creating isolated Windows .exe and .msi application prefixes with automatic Giri Launcher integration.',
+    keywords: 'Giri Bridge, Linux Wine manager, DXVK Windows compatibility, Giri OS',
+    schema: makeSubpageSchema('/products/giri-bridge', 'Giri Bridge — Giri OS', 'Experimental Wine compatibility utility in Giri OS.', 'Giri Bridge'),
+  },
+  '/products/giri-mobile': {
+    path: '/products/giri-mobile',
+    title: 'Giri Mobile — Android Integration Prototype | Giri OS',
+    description:
+      'Early Waydroid-oriented Android app integration and desktop input-mapping prototype under research — currently inactive on Debian 12 live ISO builds.',
+    keywords: 'Giri Mobile, Waydroid research, Linux Android container prototype, Giri OS',
+    schema: makeSubpageSchema('/products/giri-mobile', 'Giri Mobile — Giri OS', 'Experimental Android compatibility research track.', 'Giri Mobile'),
+  },
+  '/editions': {
+    path: '/editions',
+    title: 'Editions & Build Targets — Giri OS',
+    description:
+      'Compare the Giri OS 0.1 Genesis Desktop stabilization target, Phase 2 native C17/Qt 6 developer tree, and planned minimal builds.',
+    keywords: 'Giri OS editions, Linux desktop targets, Debian 12 x86_64',
+    schema: makeSubpageSchema('/editions', 'Editions & Build Targets — Giri OS', 'System configurations and engineering build targets for Giri OS.', 'Editions'),
+  },
+  '/gallery': {
+    path: '/gallery',
+    title: 'Visual Gallery & Wallpapers — Giri OS',
+    description:
+      'Browse authentic Giri Space desktop screenshots, application interfaces, boot assets, and official wallpapers captured from real builds.',
+    keywords: 'Giri OS screenshots, Giri Space gallery, Giri Horizon wallpaper, Giri Quantum',
+    schema: makeSubpageSchema('/gallery', 'Visual Gallery & Wallpapers — Giri OS', 'Authentic screenshots and wallpapers from Giri OS.', 'Gallery'),
+  },
+  '/downloads': {
+    path: '/downloads',
+    title: 'Get Giri OS — Pre-Release Status & Source Testing',
+    description:
+      'Giri OS 0.1 Genesis is currently in active stabilization. Review hardware targets, release blockers, and inspect source builds from GitHub.',
+    keywords: 'download Giri OS, Giri OS ISO status, Debian 12 live-build, QEMU Linux testing',
+    schema: makeSubpageSchema('/downloads', 'Get Giri OS — Pre-Release Status & Source Testing', 'Transparent ISO release status and source inspection instructions.', 'Downloads'),
   },
   '/docs': {
-    title: 'Giri OS Documentation & Technical Guides | Knowledge Base',
-    description: 'Official Giri OS documentation: installation walkthroughs, Calamares setup, VirtualBox configuration, package management, and Linux architecture.',
-    keywords: 'Giri OS documentation, Giri OS install guide, VirtualBox Linux, Calamares installer, Debian package management, Linux architecture',
-    canonical: `${SITE_ORIGIN}/docs`,
-    ogType: 'article',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Documentation', item: `${SITE_ORIGIN}/docs` }
-          ]
-        },
-        {
-          '@type': 'TechArticle',
-          '@id': `${SITE_ORIGIN}/docs#techarticle`,
-          headline: 'Giri OS Official Documentation & Architecture Guide',
-          description: 'Comprehensive guides for installing, configuring, and understanding the Giri OS Linux operating system.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-          author: { '@id': `${SITE_ORIGIN}/#organization` },
-          publisher: { '@id': `${SITE_ORIGIN}/#organization` }
-        }
-      ]
-    }
+    path: '/docs',
+    title: 'Documentation & Engineering Guides — Giri OS',
+    description:
+      'Technical documentation covering Giri Space shortcuts, live-build internals, Calamares installation flow, GRUB2/Plymouth boot, and contribution workflow.',
+    keywords: 'Giri OS docs, Linux live-build documentation, Calamares guide, Openbox keyboard shortcuts',
+    schema: makeSubpageSchema('/docs', 'Documentation — Giri OS', 'Technical manuals and engineering references for Giri OS.', 'Documentation'),
   },
   '/developers': {
-    title: 'Giri OS Developer Portal — ISO Build System & Contributing',
-    description: 'Build Giri OS from source using Debian live-build, test inside QEMU/KVM benches, inspect repository architecture, and contribute to open source.',
-    keywords: 'Giri OS source code, build Giri OS ISO, live-build Debian, Linux OS development, open-source OS contribution, QEMU test bench',
-    canonical: `${SITE_ORIGIN}/developers`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Developers', item: `${SITE_ORIGIN}/developers` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/developers#webpage`,
-          url: `${SITE_ORIGIN}/developers`,
-          name: 'Giri OS Developer Portal — ISO Build System & Contributing',
-          description: 'Build Giri OS from source using Debian live-build, test inside QEMU/KVM benches, and inspect repository architecture.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
+    path: '/developers',
+    title: 'Developer Portal — Build, Native Stack & Contribute | Giri OS',
+    description:
+      'Build Giri OS Debian live images and compile the standalone Phase 2 C17, C++20, Qt 6, and CMake engineering workspace directly from source.',
+    keywords: 'Giri OS developers, C17 libgirihw, C++20 Qt 6 GlassKit, CMake, Debian live-build',
+    schema: makeSubpageSchema('/developers', 'Developer Portal — Giri OS', 'Repository architecture and build instructions for contributors.', 'Developers'),
   },
   '/roadmap': {
-    title: 'Giri OS Development Roadmap & Milestones | Genesis to Orbit',
-    description: 'Track the 10-milestone development roadmap of Giri OS. Review progress from Genesis 0.1 stabilization to native shell and ISO release.',
-    keywords: 'Giri OS roadmap, Linux OS roadmap, Giri OS milestones, operating system development progress, open-source milestones',
-    canonical: `${SITE_ORIGIN}/roadmap`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Roadmap', item: `${SITE_ORIGIN}/roadmap` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/roadmap#webpage`,
-          url: `${SITE_ORIGIN}/roadmap`,
-          name: 'Giri OS Development Roadmap & Milestones',
-          description: 'Track the 10-milestone development roadmap of Giri OS.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
+    path: '/roadmap',
+    title: 'Development Roadmap & Milestones — Giri OS',
+    description:
+      'Honest milestone tracking across Debian 12 live-build foundations, Genesis 0.1 stabilization blockers, Phase 2 native libraries, and future Wayland research.',
+    keywords: 'Giri OS roadmap, OS development milestones, Genesis 0.1 stabilization',
+    schema: makeSubpageSchema('/roadmap', 'Development Roadmap — Giri OS', 'Honest development milestones for Giri OS.', 'Roadmap'),
   },
   '/changelog': {
-    title: 'Giri OS Changelog & Release Notes | Genesis 0.1 Updates',
-    description: 'Read detailed release notes and system changelogs for Giri OS 0.1 Genesis, including shell fixes, Calamares installer styling, and live-build scripts.',
-    keywords: 'Giri OS changelog, Giri OS release notes, Genesis 0.1 updates, Linux distribution changes, Giri OS versions',
-    canonical: `${SITE_ORIGIN}/changelog`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Changelog', item: `${SITE_ORIGIN}/changelog` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/changelog#webpage`,
-          url: `${SITE_ORIGIN}/changelog`,
-          name: 'Giri OS Changelog & Release Notes',
-          description: 'Read detailed release notes and system changelogs for Giri OS 0.1 Genesis.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
+    path: '/changelog',
+    title: 'Engineering Changelog — Giri OS',
+    description:
+      'Chronological engineering log documenting Genesis 0.1 bootloader fixes, session crash recovery, and Phase 2 C17/Qt 6 native foundations.',
+    keywords: 'Giri OS changelog, release engineering notes, Git commits',
+    schema: makeSubpageSchema('/changelog', 'Changelog — Giri OS', 'Development history and verified engineering changes.', 'Changelog'),
   },
   '/status': {
-    title: 'Giri OS Live Development Status & Subsystem Health Telemetry',
-    description: 'Real-time telemetry and component operational status for Giri OS: ISO build engine, Calamares installer, Giri Space shell, and documentation.',
-    keywords: 'Giri OS status, Giri OS health, development status, Linux build status, live telemetry',
-    canonical: `${SITE_ORIGIN}/status`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Status', item: `${SITE_ORIGIN}/status` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/status#webpage`,
-          url: `${SITE_ORIGIN}/status`,
-          name: 'Giri OS Live Development Status & Subsystem Health Telemetry',
-          description: 'Real-time telemetry and component operational status for Giri OS.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
+    path: '/status',
+    title: 'Subsystem Maturity & Development Status — Giri OS',
+    description:
+      'Transparent component-by-component readiness matrix and verified Git commits from github.com/abhinavgiri45/giri-os.',
+    keywords: 'Giri OS status, subsystem readiness, Genesis 0.1 blockers',
+    schema: makeSubpageSchema('/status', 'Subsystem Status — Giri OS', 'Component readiness and commit ledger.', 'Status'),
   },
   '/security': {
-    title: 'Giri OS Security & Privacy Architecture | Zero Telemetry Guarantee',
-    description: 'Learn about Giri OS security architecture: zero telemetry, strict Debian provenance, cryptographic package validation, and minimal attack surface.',
-    keywords: 'Giri OS security, Linux privacy OS, zero telemetry Linux, Debian security, secure desktop OS, open-source security',
-    canonical: `${SITE_ORIGIN}/security`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Security', item: `${SITE_ORIGIN}/security` }
-          ]
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${SITE_ORIGIN}/security#webpage`,
-          url: `${SITE_ORIGIN}/security`,
-          name: 'Giri OS Security & Privacy Architecture',
-          description: 'Learn about Giri OS security architecture: zero telemetry, strict Debian provenance, cryptographic package validation, and minimal attack surface.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
-        }
-      ]
-    }
+    path: '/security',
+    title: 'Security, Privacy & Vulnerability Reporting — Giri OS',
+    description:
+      'Zero forced telemetry architecture, GPL-3.0-or-later open auditability, PolicyKit privilege boundaries, and GitHub Security Advisory reporting.',
+    keywords: 'Giri OS security, privacy Linux OS, GPL-3.0, GitHub Security Advisories',
+    schema: makeSubpageSchema('/security', 'Security & Privacy — Giri OS', 'Security architecture and disclosure workflow for Giri OS.', 'Security'),
   },
   '/about': {
-    title: 'About Giri OS — Independent Linux Operating System Mission & Ethos',
-    description: 'Discover the origin story, philosophy, and architectural vision of Giri OS. Built by Abhinav Giri as a free, open-source, human-centric desktop.',
-    keywords: 'About Giri OS, who made Giri OS, Abhinav Giri, open source operating system, Linux mission, Giri OS founder',
-    canonical: `${SITE_ORIGIN}/about`,
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        ORGANIZATION_SCHEMA,
-        PERSON_SCHEMA,
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE_ORIGIN}/about` }
-          ]
-        },
-        {
-          '@type': 'AboutPage',
-          '@id': `${SITE_ORIGIN}/about#aboutpage`,
-          url: `${SITE_ORIGIN}/about`,
-          name: 'About Giri OS — Independent Linux Operating System Mission & Ethos',
-          description: 'Discover the origin story, philosophy, and architectural vision of Giri OS.',
-          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-          about: { '@id': `${SITE_ORIGIN}/#software` }
-        }
-      ]
-    }
-  }
+    path: '/about',
+    title: 'About Giri OS — Vision, Philosophy & Architecture',
+    description:
+      'Learn why Giri OS exists, its dark calm computing philosophy, Debian + Linux 6.1 LTS engineering foundation, and project leadership under Founder & Lead Architect Abhinav Giri.',
+    keywords: 'About Giri OS, Abhinav Giri Founder & Lead Architect, calm computing OS philosophy',
+    schema: makeSubpageSchema('/about', 'About Giri OS', 'Project mission, architecture principles, and open-source leadership.', 'About'),
+  },
 };
 
-/**
- * Updates DOM head elements with page-specific SEO tags and structured data
- */
-export function updatePageSeo(rawPath: string, custom?: Partial<PageSeoData>): void {
-  // Normalize path
-  const base = rawPath.split('#')[0];
-  const normalized = base === '/' ? '/' : base.replace(/\/$/, '');
+function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
 
-  const data: PageSeoData = custom
-    ? { ...(ROUTE_SEO[normalized] || ROUTE_SEO['/']), ...custom }
-    : ROUTE_SEO[normalized] || {
-        title: '404 Page Not Found — Giri OS',
-        description: 'The requested page could not be located on the official Giri OS website. Explore features, documentation, and downloads.',
-        keywords: 'Giri OS, 404, page not found',
-        canonical: `${SITE_ORIGIN}${normalized}`,
-        ogType: 'website',
-        ogImage: DEFAULT_OG_IMAGE,
-        structuredData: {
-          '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: '404 Page Not Found — Giri OS'
-        }
-      };
+export function updatePageSeo(rawPath: string) {
+  const cleanPath = rawPath.split('#')[0] || '/';
+  const normalized = cleanPath !== '/' && cleanPath.endsWith('/') ? cleanPath.slice(0, -1) : cleanPath;
+  const matched = ROUTE_SEO[normalized];
+  const isNotFound = !matched;
+  const config = matched || ROUTE_SEO['/'];
+  const ogImg = config.ogImage || DEFAULT_OG_IMAGE;
 
-  // 1. Update Title
-  document.title = data.title;
+  if (isNotFound) {
+    document.title = 'Page Not Found — Giri OS';
+    setMetaTag('name', 'robots', 'noindex, nofollow');
+    setMetaTag('name', 'description', 'Requested path does not exist on the official Giri OS website.');
+    setMetaTag('property', 'og:title', 'Page Not Found — Giri OS');
+    setMetaTag('property', 'og:description', 'Requested path does not exist on the official Giri OS website.');
+    setMetaTag('property', 'og:image', ogImg);
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    if (existingCanonical) existingCanonical.remove();
+  } else {
+    const canonicalUrl = `${SITE_ORIGIN}${normalized === '/' ? '/' : normalized}`;
+    document.title = config.title;
+    setMetaTag('name', 'robots', 'index, follow');
+    setMetaTag('name', 'description', config.description);
+    setMetaTag('name', 'keywords', config.keywords);
+    setMetaTag('property', 'og:title', config.title);
+    setMetaTag('property', 'og:description', config.description);
+    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:type', config.ogType || 'website');
+    setMetaTag('property', 'og:image', ogImg);
+    setMetaTag('name', 'twitter:title', config.title);
+    setMetaTag('name', 'twitter:description', config.description);
+    setMetaTag('name', 'twitter:image', ogImg);
 
-  // 2. Helper to set or create meta tag
-  const setMeta = (selector: string, attr: 'name' | 'property', attrValue: string, content: string) => {
-    let el = document.querySelector<HTMLMetaElement>(selector);
-    if (!el) {
-      el = document.createElement('meta');
-      el.setAttribute(attr, attrValue);
-      document.head.appendChild(el);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
     }
-    el.setAttribute('content', content);
-  };
-
-  // 3. Primary Meta Tags
-  setMeta('meta[name="description"]', 'name', 'description', data.description);
-  setMeta('meta[name="keywords"]', 'name', 'keywords', data.keywords);
-  setMeta('meta[name="title"]', 'name', 'title', data.title);
-
-  // 4. Canonical URL Link
-  let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonicalEl) {
-    canonicalEl = document.createElement('link');
-    canonicalEl.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonicalEl);
+    canonical.setAttribute('href', canonicalUrl);
   }
-  canonicalEl.setAttribute('href', data.canonical);
 
-  // 5. Open Graph Meta Tags
-  setMeta('meta[property="og:type"]', 'property', 'og:type', data.ogType);
-  setMeta('meta[property="og:url"]', 'property', 'og:url', data.canonical);
-  setMeta('meta[property="og:title"]', 'property', 'og:title', data.title);
-  setMeta('meta[property="og:description"]', 'property', 'og:description', data.description);
-  setMeta('meta[property="og:image"]', 'property', 'og:image', data.ogImage);
-  setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_NAME);
-
-  // 6. Twitter Meta Tags
-  setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
-  setMeta('meta[name="twitter:url"]', 'name', 'twitter:url', data.canonical);
-  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', data.title);
-  setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', data.description);
-  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', data.ogImage);
-
-  // 7. Schema.org Structured Data (JSON-LD)
-  let scriptEl = document.querySelector<HTMLScriptElement>('#schema-structured-data');
-  if (!scriptEl) {
-    scriptEl = document.createElement('script');
-    scriptEl.id = 'schema-structured-data';
-    scriptEl.type = 'application/ld+json';
-    document.head.appendChild(scriptEl);
+  let ldScript = document.querySelector('script[type="application/ld+json"]');
+  if (!ldScript) {
+    ldScript = document.createElement('script');
+    ldScript.setAttribute('type', 'application/ld+json');
+    document.head.appendChild(ldScript);
   }
-  scriptEl.textContent = JSON.stringify(data.structuredData, null, 2);
+  ldScript.textContent = JSON.stringify(config.schema);
 }

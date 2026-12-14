@@ -1,0 +1,185 @@
+import React, { useRef } from 'react';
+import { ArrowRight, Play } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { GIRI_EASE, MaskedText } from '../motion/MotionPrimitives';
+
+interface HeroSectionProps {
+  onNavigate: (path: string) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const stageScale = useTransform(scrollYProgress, [0, 0.5], [0.97, 1.015]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const stageClip = useTransform(
+    scrollYProgress,
+    [0, 0.38],
+    ['inset(0px 10px 0px 10px round 18px)', 'inset(0px 0px 0px 0px round 14px)']
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative overflow-hidden border-b border-giri-border bg-giri-bg giri-hero-backdrop pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 theme-transition"
+    >
+      <div className="giri-container">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Asymmetric Editorial Lockup (Insta360 X6 Hero Geometry) */}
+          <div className="lg:col-span-5 space-y-6">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: GIRI_EASE }}
+              className="flex items-center gap-2.5"
+            >
+              <span className="font-display text-lg font-semibold tracking-tight text-giri-text">
+                Giri OS
+              </span>
+              <span className="rounded border border-giri-border bg-giri-surfaceSubtle px-2 py-0.5 font-mono text-[11px] font-medium text-giri-accentText">
+                0.1 Genesis
+              </span>
+            </motion.div>
+
+            <h1 className="font-display text-[2.5rem] sm:text-[3.35rem] lg:text-[3.85rem] font-semibold tracking-[-0.025em] leading-[1.08] text-giri-text">
+              <MaskedText delay={0.08}>A new way to</MaskedText>{' '}
+              <br />
+              <MaskedText delay={0.18}>experience</MaskedText>{' '}
+              <br />
+              <MaskedText delay={0.26} className="text-giri-accentText">
+                computing.
+              </MaskedText>
+            </h1>
+
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.3, ease: GIRI_EASE }}
+              className="giri-lead max-w-md"
+            >
+              An independently engineered, Debian 12-based Linux desktop OS pairing the
+              Giri Space workspace with native C17/Qt 6 GlassKit craftsmanship — built
+              openly without telemetry.
+            </motion.p>
+
+            {/* Stacked Action Buttons Inspired by Insta360 X6 Hero */}
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.38, ease: GIRI_EASE }}
+              className="flex flex-col items-stretch sm:items-start gap-3 pt-1"
+            >
+              <a
+                href="/#bento-highlights"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/#bento-highlights');
+                }}
+                className="group giri-btn-primary min-w-[200px] h-12"
+              >
+                <span>Explore Giri OS</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href="/#showcase"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/#showcase');
+                }}
+                className="group relative flex min-w-[200px] h-12 items-center justify-center gap-2.5 rounded-[6px] border border-giri-borderStrong bg-giri-surface px-4 text-sm sm:text-base font-medium text-giri-text transition-all duration-200 hover:border-giri-text hover:bg-giri-surfaceElevated hover:-translate-y-0.5"
+              >
+                <span className="h-6 w-9 shrink-0 overflow-hidden rounded-[4px] border border-giri-border bg-[#060913]">
+                  <img
+                    src="/wallpapers/giri-horizon.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </span>
+                <span>View OS Tour</span>
+                <Play
+                  className="h-3.5 w-3.5 fill-current text-giri-accentText transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </motion.div>
+
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.48, ease: GIRI_EASE }}
+              className="text-xs text-giri-muted"
+            >
+              Public ISO withheld during active stabilization.{' '}
+              <a
+                href="/downloads"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/downloads');
+                }}
+                className="font-medium text-giri-accentText underline-offset-4 hover:underline"
+              >
+                View blockers &amp; source access
+              </a>
+            </motion.p>
+          </div>
+
+          {/* Right Studio-Lit Flagship Product Stage */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.24, ease: GIRI_EASE }}
+            style={
+              reduceMotion
+                ? undefined
+                : {
+                    scale: stageScale,
+                    y: stageY,
+                    clipPath: stageClip,
+                  }
+            }
+            className="lg:col-span-7"
+          >
+            <div className="giri-glass-frame rounded-2xl p-2 sm:p-3">
+              <div className="flex items-center justify-between gap-2 px-3 py-2">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-giri-borderStrong" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-giri-borderStrong opacity-70" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-giri-borderStrong opacity-45" />
+                </div>
+                <span className="truncate font-mono text-[11px] tracking-wider text-giri-muted">
+                  Giri Space Desktop · Live Build Capture
+                </span>
+                <span className="hidden sm:inline font-mono text-[11px] text-giri-accentText">
+                  Debian 12 · x86_64
+                </span>
+              </div>
+
+              <div className="overflow-hidden rounded-xl border border-giri-border bg-black">
+                <img
+                  src="/screenshots/os/giri-space-desktop.webp"
+                  alt="Giri OS desktop showcasing the Giri Space top status panel, centered clock over the Horizon wallpaper, and floating dock"
+                  width={1366}
+                  height={768}
+                  fetchPriority="high"
+                  className="block h-auto w-full object-cover"
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};

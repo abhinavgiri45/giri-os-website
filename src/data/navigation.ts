@@ -1,70 +1,61 @@
 export interface NavItem {
   label: string;
   href: string;
-  description?: string;
+  sectionId?: string;
 }
 
-export const MAIN_NAV_ITEMS: NavItem[] = [
-  { label: 'Overview', href: '/' },
-  { label: 'Features', href: '/features' },
-  { label: 'Ecosystem', href: '/features/application-ecosystem' },
-  { label: 'Giri Bridge', href: '/products/giri-bridge' },
-  { label: 'Giri Mobile', href: '/products/giri-mobile' },
-  { label: 'Giri Store', href: '/products/giri-store' },
-  { label: 'Editions', href: '/editions' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Downloads', href: '/downloads' },
-  { label: 'Documentation', href: '/docs' },
-  { label: 'Developers', href: '/developers' },
-  { label: 'Roadmap', href: '/roadmap' },
-  { label: 'Status', href: '/status' },
-  { label: 'Changelog', href: '/changelog' },
-  { label: 'Security', href: '/security' },
-  { label: 'About', href: '/about' },
+export const PRIMARY_NAV_ITEMS: NavItem[] = [
+  { label: 'Home', href: '/', sectionId: 'home' },
+  { label: 'Features', href: '/#features', sectionId: 'features' },
+  { label: 'Desktop', href: '/#desktop', sectionId: 'desktop' },
+  { label: 'Applications', href: '/#applications', sectionId: 'applications' },
+  { label: 'Development', href: '/#development', sectionId: 'development' },
+  { label: 'About', href: '/#about', sectionId: 'about' },
 ];
 
-export const FOOTER_SECTIONS = [
+export const HEADER_CTA: NavItem = {
+  label: 'Get Giri OS',
+  href: '/downloads',
+};
+
+export interface FooterColumn {
+  title: string;
+  links: Array<{ label: string; href: string; external?: boolean }>;
+}
+
+export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: 'Products',
-    items: [
-      { label: 'Overview', href: '/' },
+    title: 'Operating System',
+    links: [
+      { label: 'Features & Stack', href: '/features' },
+      { label: 'Desktop Showcase', href: '/#desktop' },
+      { label: 'Application Ecosystem', href: '/features/application-ecosystem' },
+      { label: 'Giri Store', href: '/products/giri-store' },
       { label: 'Giri Bridge', href: '/products/giri-bridge' },
       { label: 'Giri Mobile', href: '/products/giri-mobile' },
-      { label: 'Giri Store', href: '/products/giri-store' },
-      { label: 'One OS. Three Worlds.', href: '/features/application-ecosystem' },
-      { label: 'Features', href: '/features' },
-      { label: 'Editions', href: '/editions' },
-      { label: 'Gallery', href: '/gallery' },
-      { label: 'Downloads', href: '/downloads' },
+      { label: 'Editions & Specs', href: '/editions' },
     ],
   },
   {
-    title: 'Resources',
-    items: [
-      { label: 'Documentation', href: '/docs' },
-      { label: 'Getting Started', href: '/docs#getting-started' },
-      { label: 'VirtualBox Guide', href: '/docs#virtualbox' },
-      { label: 'Roadmap', href: '/roadmap' },
+    title: 'Engineering & Releases',
+    links: [
+      { label: 'Release Status', href: '/downloads' },
+      { label: 'Architecture & Roadmap', href: '/roadmap' },
+      { label: 'System Status Matrix', href: '/status' },
       { label: 'Changelog', href: '/changelog' },
-    ],
-  },
-  {
-    title: 'Developers',
-    items: [
       { label: 'Developer Portal', href: '/developers' },
-      { label: 'Development Status', href: '/status' },
-      { label: 'Build Instructions', href: '/developers#build' },
-      { label: 'Contribution Guide', href: '/developers#contribute' },
-      { label: 'GitHub Repository', href: 'https://github.com/abhinavgiri45/giri-os' },
+      { label: 'Security & Privacy', href: '/security' },
     ],
   },
   {
-    title: 'Project',
-    items: [
+    title: 'Resources & Source',
+    links: [
+      { label: 'Documentation', href: '/docs' },
+      { label: 'Visual Gallery', href: '/gallery' },
       { label: 'About Giri OS', href: '/about' },
-      { label: 'Security & Privacy', href: '/security' },
-      { label: 'Licence Information', href: '/about#license' },
-      { label: 'Website Source', href: 'https://github.com/abhinavgiri45/giri-os-website' },
+      { label: 'OS Repository', href: 'https://github.com/abhinavgiri45/giri-os', external: true },
+      { label: 'Website Repository', href: 'https://github.com/abhinavgiri45/giri-os-website', external: true },
+      { label: 'Contribute Guide', href: 'https://github.com/abhinavgiri45/giri-os/blob/feature/genesis-stabilization/CONTRIBUTING.md', external: true },
     ],
   },
 ];

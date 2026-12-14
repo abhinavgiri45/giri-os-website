@@ -23,11 +23,11 @@ export const GIRI_DOCS: DocArticle[] = [
     content: `
 # What Is Giri OS? An Introduction to the Project
 
-**Giri OS** is an independent Linux-based operating system designed to deliver an elegant, fast, and thoughtful desktop computing experience. Built upon a proven **Debian 12 (Bookworm)** base, Giri OS decouples itself from heavy, bloated desktop environments by pairing an engineered **Giri Space** user interface with the proven, lightweight **Openbox** window manager and **Picom** compositor.
+**Giri OS** is an independently engineered, Debian-based Linux desktop operating system designed to deliver an elegant, fast, and thoughtful desktop computing experience. Built upon a proven **Debian 12 (Bookworm)** base, Giri OS decouples itself from heavy, bloated desktop environments by pairing an engineered **Giri Space** user interface with the proven, lightweight **Openbox** window manager and **Picom** compositor.
 
 ### Core Architectural Principles
 
-1. **Lightweight Precision**: Idle memory consumption remains under 350MB, preserving precious CPU cycles and RAM for user applications, software engineering workflows, and creative tooling.
+1. **Lightweight Precision**: Modular X11 components (Openbox, Picom, and focused utilities) avoid heavy background indexing daemons, preserving CPU cycles and RAM for software engineering and creative tooling.
 2. **Visual Cohesion**: A unified design language grounded in deep midnight surfaces (\`#060913\`, \`#0B0F19\`) and vivid electric accents (Electric Blue \`#0066FF\`, Cyan \`#00D2FF\`, and Violet \`#7928CA\`).
 3. **Rock-Solid Stability**: By relying on Debian's proven package ecosystem, users gain access to over 60,000 thoroughly tested open-source packages without fear of unstable upstream regressions.
 4. **Zero Forced Telemetry**: Your operating system belongs to you. Giri OS contains no user tracking, no forced advertising, and no background metric uploads.
@@ -73,7 +73,7 @@ Giri OS is engineered to run fluidly across a wide spectrum of modern and legacy
 
 ### Minimum Specifications (Entry-level / Lightweight Testing)
 - **Processor:** 64-bit x86 Dual-Core processor (1.8 GHz or faster)
-- **Memory (RAM):** 2 GB RAM (under 350MB allocated to OS at idle)
+- **Memory (RAM):** 2 GB RAM (4 GB+ recommended for smooth multi-app desktop sessions)
 - **Storage:** 20 GB free disk space (ext4 or btrfs)
 - **Display:** 1024 x 768 resolution capable display
 - **Bootloader:** UEFI (64-bit) or Legacy BIOS boot support
@@ -105,7 +105,7 @@ The desktop operating system is the primary lens through which humans interact w
 In developing **Giri OS**, we identified four fundamental pillars that define a truly great desktop operating system:
 
 ### 1. Resource Thriftiness & Predictability
-A desktop operating system should never consume significant hardware resources simply by existing. When an OS draws 3GB to 4GB of RAM at idle, it robs developers of Docker container capacity, gamers of frame rates, and creators of render buffer memory. Giri OS maintains an idle footprint under **350MB RAM**, ensuring hardware serves the user rather than the desktop shell.
+A desktop operating system should never consume excessive hardware resources simply by existing. When an OS demands multiple gigabytes of RAM just to render an idle desktop, it leaves less headroom for compilers, containers, browsers, and creative tools. Giri OS favors lightweight modular X11 components (Openbox, Picom, focused Python/GTK utilities) alongside an upcoming compiled C17 and C++20/Qt 6 native layer so hardware serves the user rather than the shell.
 
 ### 2. Visual Calm & Cognitive Clarity
 Human attention is finite. Modern notification badges, blinking taskbar widgets, and animated search suggestions cause persistent cognitive friction. A superior desktop provides **ambient calm** — clean typography, restrained dark surfaces (\`#060913\`), soft shadows, and non-intrusive status indicators that surface information only when requested.
@@ -645,16 +645,12 @@ Giri OS follows an open, phased development methodology designed to achieve depe
 
 ### The 10-Milestone Development Lifecycle
 
-1. **Milestone 1 — Core Live-Build Foundation**: Debian 12 Bookworm base setup, Linux 6.1 LTS kernel, Openbox integration. *(Status: Verified)*
-2. **Milestone 2 — Genesis 0.1 Stabilization**: Shell crash resolution, Calamares installer styling, and live ISO verification. *(Status: Active)*
-3. **Milestone 3 — Calamares Automated Partitioning**: Enhancing EFI/GPT automatic partitioning workflows. *(Status: Planned)*
-4. **Milestone 4 — Plymouth & GRUB Theme Polishing**: Flicker-free boot transition across AMD, Intel, and NVIDIA graphics. *(Status: In Progress)*
-5. **Milestone 5 — Official ISO Release Genesis 0.1**: Public distribution via GitHub Releases with cryptographic SHA-256 validation. *(Status: Upcoming)*
-6. **Milestone 6 — Native Giri Space Shell (Rust / C++)**: Transitioning prototype Python applets into high-performance compiled daemons. *(Status: Planned)*
-7. **Milestone 7 — Giri Software Center**: Flatpak and Debian APT package catalog with curated app recommendations. *(Status: Planned)*
-8. **Milestone 8 — Giri Cloud & Developer Editions**: Headless server images and pre-configured developer workstations. *(Status: Planned)*
-9. **Milestone 9 — Wayland Compositor Migration**: Transitioning to wlroots-based modern Wayland session. *(Status: Research)*
-10. **Milestone 10 — Giri Orbit Ecosystem**: Seamless multi-device synchronization and peer-to-peer workspace sharing. *(Status: Concept)*
+1. **Milestone 1 — Core Live-Build Foundation**: Debian 12 Bookworm base setup, Linux 6.1 LTS kernel, Openbox integration. *(Status: Completed)*
+2. **Milestone 2 — Boot & Session Stabilization**: Hybrid UEFI/BIOS syslinux bootloader, DRM-aware Plymouth splash, and fail-safe X11 crash recovery. *(Status: Completed)*
+3. **Milestone 3 — Genesis 0.1 Public Release Blockers**: PolicyKit rule alignment, live ISO boot validation, and Calamares / Giri Installer verification prior to public ISO publication. *(Status: In Stabilization)*
+4. **Milestone 4 — Native Phase 2 Platform (C17 / C++20 / Qt 6)**: Standalone compiled \`libgirihw\`, \`libgirisys\`, and \`Giri GlassKit\` built with CMake; preparing Debian packaging. *(Status: Phase 2 Native · Standalone)*
+5. **Milestone 5 — Giri Store & Compatibility Hardening**: Production APT/Flatpak workflows alongside experimental Giri Bridge and future Wayland evaluation for Giri Mobile. *(Status: Planned)*
+6. **Milestone 6 — Native Desktop Daemons & Wayland Evolution**: Progressively migrating shell utilities into compiled Qt 6 / C++20 services and exploring modern Wayland compositors. *(Status: Planned)*
 
 Track live milestone progress on our [Roadmap Page](/roadmap) and [Changelog](/changelog).
 `
@@ -667,7 +663,7 @@ Track live milestone progress on our [Roadmap Page](/roadmap) and [Changelog](/c
     slug: 'open-source-os-development',
     author: 'Giri OS Governance Working Group',
     readingTime: '5 min read',
-    keywords: ['open source operating system development', 'linux distribution governance', 'gpl mit licensing', 'transparent software engineering'],
+    keywords: ['open source operating system development', 'linux distribution governance', 'gpl-3.0 licensing', 'transparent software engineering'],
     content: `
 # Understanding Open-Source Operating System Development
 
@@ -678,10 +674,10 @@ An open-source operating system is built upon transparency, community peer revie
 ### 1. Transparent Version Control
 Every change made to Giri OS — whether a configuration hook in \`live-build\`, an Openbox menu layout, or an installer theme stylesheet — is recorded in public Git commit history. This allows anyone to audit changes, inspect modifications, and submit improvements.
 
-### 2. Dual Licensing Strategy: GPL & MIT
-An operating system combines multiple license models harmoniously:
-- The **Linux Kernel** and **GNU Coreutils** operate under the **GNU General Public License (GPL)**, ensuring that kernel modifications remain free and open.
-- The **Giri OS Website**, design system, and custom tooling operate under the permissive **MIT License**, permitting flexible adoption, educational reuse, and developer inspection.
+### 2. Copyleft & Open Licensing: GPL-3.0-or-later
+An operating system combines free software components responsibly:
+- The **Linux Kernel**, **GNU Coreutils**, **Giri OS scripts, shell code, and native C17/C++20 components** are licensed under **GPL-3.0-or-later**, ensuring improvements remain free and auditable for everyone.
+- Documentation, visual artwork, and community resources follow clear open attribution terms (\`CC BY 4.0\` where applicable).
 
 ### 3. Open Issue Triage & Bug Tracking
 Software engineering requires rapid, honest bug triage. In Giri OS, bugs encountered during ISO testing or installer partitioning are tracked publicly in GitHub Issues. We maintain an honest development philosophy: we do not conceal unresolved issues behind marketing claims.

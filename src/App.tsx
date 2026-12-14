@@ -1,153 +1,212 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState, useCallback } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { SectionIndexRail } from './components/SectionIndexRail';
 import { HomePage } from './pages/HomePage';
-import { FeaturesPage } from './pages/FeaturesPage';
-import { ApplicationEcosystemPage } from './pages/ApplicationEcosystemPage';
-import { GiriBridgePage } from './pages/products/GiriBridgePage';
-import { GiriMobilePage } from './pages/products/GiriMobilePage';
-import { GiriStorePage } from './pages/products/GiriStorePage';
-import { EditionsPage } from './pages/EditionsPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { DownloadsPage } from './pages/DownloadsPage';
-import { DocsPage } from './pages/DocsPage';
-import { DevelopersPage } from './pages/DevelopersPage';
-import { RoadmapPage } from './pages/RoadmapPage';
-import { ChangelogPage } from './pages/ChangelogPage';
-import { StatusPage } from './pages/StatusPage';
-import { SecurityPage } from './pages/SecurityPage';
-import { AboutPage } from './pages/AboutPage';
-import { NotFoundPage } from './pages/NotFoundPage';
 import { updatePageSeo } from './utils/seo';
+import { GIRI_EASE } from './components/motion/MotionPrimitives';
+
+const FeaturesPage = lazy(() =>
+  import('./pages/FeaturesPage').then((m) => ({ default: m.FeaturesPage }))
+);
+const ApplicationEcosystemPage = lazy(() =>
+  import('./pages/ApplicationEcosystemPage').then((m) => ({ default: m.ApplicationEcosystemPage }))
+);
+const GiriBridgePage = lazy(() =>
+  import('./pages/products/GiriBridgePage').then((m) => ({ default: m.GiriBridgePage }))
+);
+const GiriMobilePage = lazy(() =>
+  import('./pages/products/GiriMobilePage').then((m) => ({ default: m.GiriMobilePage }))
+);
+const GiriStorePage = lazy(() =>
+  import('./pages/products/GiriStorePage').then((m) => ({ default: m.GiriStorePage }))
+);
+const EditionsPage = lazy(() =>
+  import('./pages/EditionsPage').then((m) => ({ default: m.EditionsPage }))
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
+);
+const DownloadsPage = lazy(() =>
+  import('./pages/DownloadsPage').then((m) => ({ default: m.DownloadsPage }))
+);
+const DocsPage = lazy(() =>
+  import('./pages/DocsPage').then((m) => ({ default: m.DocsPage }))
+);
+const DevelopersPage = lazy(() =>
+  import('./pages/DevelopersPage').then((m) => ({ default: m.DevelopersPage }))
+);
+const RoadmapPage = lazy(() =>
+  import('./pages/RoadmapPage').then((m) => ({ default: m.RoadmapPage }))
+);
+const ChangelogPage = lazy(() =>
+  import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage }))
+);
+const StatusPage = lazy(() =>
+  import('./pages/StatusPage').then((m) => ({ default: m.StatusPage }))
+);
+const SecurityPage = lazy(() =>
+  import('./pages/SecurityPage').then((m) => ({ default: m.SecurityPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+function normalizeRoute(raw: string): string {
+  const [pathPart, hashPart] = raw.split('#');
+  const trimmed =
+    pathPart && pathPart !== '/' && pathPart.endsWith('/')
+      ? pathPart.slice(0, -1)
+      : pathPart || '/';
+  return hashPart ? `${trimmed}#${hashPart}` : trimmed;
+}
 
 export const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname || '/';
+    if (typeof window !== 'undefined') {
+      return normalizeRoute(window.location.pathname + window.location.hash);
+    }
+    return '/';
   });
 
-  // Synchronize browser history and hash events
-  useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+  const scrollToTarget = useCallback((hash: string) => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const attemptScroll = (tries = 0) => {
+      const el = document.getElementById(hash);
+      if (el) {
+        el.scrollIntoView({
+          behavior: prefersReduced ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      } else if (tries < 8) {
+        window.setTimeout(() => attemptScroll(tries + 1), 65);
+      }
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.requestAnimationFrame(() => attemptScroll(0));
   }, []);
 
-  // Update dynamic page title, meta description, Open Graph, and structured data per route
+  const navigate = useCallback(
+    (targetPath: string) => {
+      const normalized = normalizeRoute(targetPath);
+      const [, hashPart] = normalized.split('#');
+
+      if (typeof window !== 'undefined') {
+        const currentFull = normalizeRoute(window.location.pathname + window.location.hash);
+        if (currentFull !== normalized) {
+          window.history.pushState({}, '', normalized);
+        }
+      }
+
+      setCurrentPath(normalized);
+      scrollToTarget(hashPart || '');
+    },
+    [scrollToTarget]
+  );
+
   useEffect(() => {
     updatePageSeo(currentPath);
   }, [currentPath]);
 
-  // Spatial navigation support for Smart TVs and Keyboard ergonomics
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Allow user to navigate focus with TV remote D-Pad or Arrow keys when focus is active
-      if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
-        const focusableElements = Array.from(
-          document.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
-        ).filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
-
-        const currentIndex = focusableElements.indexOf(document.activeElement as HTMLElement);
-        if (currentIndex !== -1) {
-          if (e.key === 'ArrowDown' && currentIndex < focusableElements.length - 1) {
-            focusableElements[currentIndex + 1].focus();
-            e.preventDefault();
-          } else if (e.key === 'ArrowUp' && currentIndex > 0) {
-            focusableElements[currentIndex - 1].focus();
-            e.preventDefault();
-          }
-        }
-      }
+    const onPopState = () => {
+      const next = normalizeRoute(window.location.pathname + window.location.hash);
+      setCurrentPath(next);
+      const [, hash] = next.split('#');
+      scrollToTarget(hash || '');
     };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [scrollToTarget]);
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  const navigate = (path: string) => {
-    if (path.startsWith('http')) {
-      window.open(path, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    window.history.pushState({}, '', path);
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const basePath = currentPath.split('#')[0] || '/';
 
   const renderPage = () => {
-    // Normalise path (strip trailing slash and hash for routing)
-    const base = currentPath.split('#')[0];
-    const normalized = base === '/' ? '/' : base.replace(/\/$/, '');
-
-    switch (normalized) {
-      case '':
+    switch (basePath) {
       case '/':
-        return <HomePage navigate={navigate} />;
+        return <HomePage onNavigate={navigate} />;
       case '/features':
-        return <FeaturesPage />;
+        return <FeaturesPage onNavigate={navigate} />;
       case '/features/application-ecosystem':
-        return <ApplicationEcosystemPage navigate={navigate} />;
+        return <ApplicationEcosystemPage onNavigate={navigate} />;
       case '/products/giri-bridge':
-        return <GiriBridgePage navigate={navigate} />;
+        return <GiriBridgePage onNavigate={navigate} />;
       case '/products/giri-mobile':
-        return <GiriMobilePage navigate={navigate} />;
+        return <GiriMobilePage onNavigate={navigate} />;
       case '/products/giri-store':
-        return <GiriStorePage navigate={navigate} />;
+        return <GiriStorePage onNavigate={navigate} />;
       case '/editions':
-        return <EditionsPage navigate={navigate} />;
+        return <EditionsPage onNavigate={navigate} />;
       case '/gallery':
-        return <GalleryPage />;
+        return <GalleryPage onNavigate={navigate} />;
       case '/downloads':
-        return <DownloadsPage navigate={navigate} />;
+        return <DownloadsPage onNavigate={navigate} />;
       case '/docs':
-        return <DocsPage />;
+        return <DocsPage onNavigate={navigate} />;
       case '/developers':
-        return <DevelopersPage />;
+        return <DevelopersPage onNavigate={navigate} />;
       case '/roadmap':
-        return <RoadmapPage navigate={navigate} />;
+        return <RoadmapPage onNavigate={navigate} />;
       case '/changelog':
-        return <ChangelogPage navigate={navigate} />;
+        return <ChangelogPage onNavigate={navigate} />;
       case '/status':
-        return <StatusPage />;
+        return <StatusPage onNavigate={navigate} />;
       case '/security':
-        return <SecurityPage />;
+        return <SecurityPage onNavigate={navigate} />;
       case '/about':
-        return <AboutPage navigate={navigate} />;
+        return <AboutPage onNavigate={navigate} />;
       default:
-        return <NotFoundPage navigate={navigate} />;
+        return <NotFoundPage onNavigate={navigate} />;
     }
   };
 
   return (
-    <div className="relative min-h-screen bg-giri-navy text-giri-text bg-isometric-grid overflow-x-hidden flex flex-col justify-between selection:bg-giri-blue/20 selection:text-giri-blue">
-      {/* Accessibility Skip to Main Content Link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-giri-blue focus:text-white focus:font-bold focus:rounded-md focus:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-400"
-      >
-        Skip to main content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-giri-bg text-giri-text theme-transition">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-giri-accent focus:bg-giri-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-giri-text shadow-lg"
+        >
+          Skip to main content
+        </a>
 
-      {/* ThreeUI Ambient Radial Gradients */}
-      <div className="fixed top-0 left-1/4 w-[600px] h-[600px] bg-giri-blue/5 dark:bg-giri-blue/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="fixed bottom-1/4 right-1/4 w-[500px] h-[500px] bg-giri-violet/5 dark:bg-giri-violet/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+        <Navbar currentPath={currentPath} onNavigate={navigate} />
 
-      {/* Global Navigation */}
-      <Navbar currentPath={currentPath} navigate={navigate} />
+        {basePath === '/' && <SectionIndexRail onNavigate={navigate} />}
 
-      {/* Main Page Viewport */}
-      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
-        {renderPage()}
-      </main>
+        <main id="main-content" className="flex-1 focus:outline-none">
+          <Suspense
+            fallback={
+              <div className="giri-container py-24 text-center font-mono text-xs text-giri-muted">
+                Loading route...
+              </div>
+            }
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={basePath}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: GIRI_EASE }}
+              >
+                {renderPage()}
+              </motion.div>
+            </AnimatePresence>
+          </Suspense>
+        </main>
 
-      {/* Global Footer */}
-      <Footer navigate={navigate} />
-    </div>
+        <Footer onNavigate={navigate} />
+      </div>
+    </MotionConfig>
   );
 };
-
 export default App;

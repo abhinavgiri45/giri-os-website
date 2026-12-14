@@ -1,163 +1,100 @@
-export type MilestoneStatus = 'Completed' | 'In Progress' | 'Planned';
+export type MilestoneStatus = 'Completed' | 'In Stabilization' | 'Phase 2 Native' | 'Planned';
 
-export interface MilestoneItem {
-  id: string;
-  quarter: string;
+export interface RoadmapMilestone {
+  id: number;
+  phase: string;
   title: string;
-  summary: string;
   status: MilestoneStatus;
-  progressPercent: number;
-  verificationEvidence?: string;
-  deliverables: {
-    name: string;
-    completed: boolean;
-  }[];
+  summary: string;
+  items: Array<{ label: string; state: 'done' | 'active' | 'pending' }>;
+  repoReference: string;
 }
 
-export const GIRI_ROADMAP: MilestoneItem[] = [
+export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
   {
-    id: 'm1-base',
-    quarter: 'Milestone 1 — Q3 2026',
-    title: 'Debian Base & Live-Build Framework',
-    summary: 'Establish the core operating system architecture, Debian 12 Bookworm live-build configuration, chroot automation, and bootable hybrid ISO creation.',
+    id: 1,
+    phase: 'Foundation',
+    title: 'Debian 12 Live-Build Core & System Base',
     status: 'Completed',
-    progressPercent: 100,
-    verificationEvidence: 'Live-build scripts implemented in `build/live-build`, ISO creation verified via `scripts/build-iso.sh`.',
-    deliverables: [
-      { name: 'Debian 12 Bookworm 64-bit base rootfs', completed: true },
-      { name: 'Automated live-build package hook system', completed: true },
-      { name: 'Hybrid BIOS + UEFI bootable ISO generation', completed: true },
-      { name: 'Core systemd configuration & squashfs compression', completed: true }
-    ]
+    summary:
+      'Established the Debian 12 Bookworm (amd64) live-build configuration running on the upstream Linux 6.1 LTS kernel with deterministic repository structure.',
+    items: [
+      { label: 'Debian 12 Bookworm base package manifests & live chroot hooks', state: 'done' },
+      { label: 'Upstream Linux 6.1 LTS x86_64 kernel configuration', state: 'done' },
+      { label: 'Official Giri OS branding guidelines, aerodynamic emblem, and os-release markers', state: 'done' },
+    ],
+    repoReference: 'build/live-build/ & system/etc/os-release',
   },
   {
-    id: 'm2-branding',
-    quarter: 'Milestone 2 — Q4 2026',
-    title: 'Giri Branding, Plymouth & Grub Integration',
-    summary: 'Design and embed official Giri OS orbital vector identity, Plymouth boot animation engine, custom high-resolution Grub theme, and system default wallpapers.',
+    id: 2,
+    phase: 'Boot & Session',
+    title: 'GRUB2 HiDPI Theme, Plymouth Splash & Recovery',
     status: 'Completed',
-    progressPercent: 100,
-    verificationEvidence: 'Assets validated in `boot/plymouth/giri-genesis`, `boot/grub/themes/giri`, and `branding/wallpapers`.',
-    deliverables: [
-      { name: 'Official orbital emblem vector logo and color token specifications', completed: true },
-      { name: 'Cinematic Plymouth boot splash with pulsing orbital emblem', completed: true },
-      { name: 'HiDPI GRUB2 bootloader theme with custom selection boxes', completed: true },
-      { name: '12 high-resolution official desktop wallpaper compositions', completed: true }
-    ]
+    summary:
+      'Implemented hybrid UEFI/BIOS syslinux bootloader generation, DRM-aware Plymouth splash transitions, and X11 session crash recovery supervision.',
+    items: [
+      { label: 'Hybrid UEFI & BIOS syslinux/grub bootloader generation', state: 'done' },
+      { label: 'Plymouth DRM release override & splash visuals', state: 'done' },
+      { label: 'Fail-safe Openbox/Giri Space session crash recovery loop', state: 'done' },
+    ],
+    repoReference: 'boot/ & desktop/giri-space/session/',
   },
   {
-    id: 'm3-installer',
-    quarter: 'Milestone 3 — Q4 2026',
-    title: 'Calamares Graphical Installer & Partitioning',
-    summary: 'Customize the Calamares installer with Giri OS visual branding, automated disk partitioning, timezone selection, user creation, and post-install hooks.',
-    status: 'Completed',
-    progressPercent: 100,
-    verificationEvidence: 'Calamares branding module validated in `installer/calamares/modules/branding.desc` and QSS stylesheets.',
-    deliverables: [
-      { name: 'Custom Calamares dark QSS stylesheet matching Giri palette', completed: true },
-      { name: 'Automated EFI and root partition layout presets', completed: true },
-      { name: 'Post-install user setup and localization modules', completed: true },
-      { name: 'Live environment desktop installer launcher icon', completed: true }
-    ]
+    id: 3,
+    phase: 'Genesis 0.1 Release Blocker',
+    title: 'Desktop Shell, PolicyKit & Installer Stabilization',
+    status: 'In Stabilization',
+    summary:
+      'Hardening Giri Space panels, PAM screen locking, Giri Store privilege policies, and Calamares / Giri Installer partitioning before tagging the first public ISO.',
+    items: [
+      { label: 'End-to-end live ISO boot verification across UEFI and BIOS VMs', state: 'active' },
+      { label: 'PolicyKit rule alignment for Giri Store and system updaters', state: 'active' },
+      { label: 'Unattended installer partition validation & OOBE handoff', state: 'active' },
+      { label: 'Reproducible public SHA-256 checksum publishing workflow', state: 'pending' },
+    ],
+    repoReference: 'feature/genesis-stabilization',
   },
   {
-    id: 'm4-shell',
-    quarter: 'Milestone 4 — Current',
-    title: 'Giri Space Desktop Shell & Panel Architecture',
-    summary: 'Develop the native Giri Space desktop environment shell, integrating top panel status indicators, audio flyout, workspace switcher, and Giri Dock.',
-    status: 'In Progress',
-    progressPercent: 70,
-    verificationEvidence: 'Shell architecture active in `desktop/giri-space/shell/giri_space.py` and Openbox `rc.xml` configuration.',
-    deliverables: [
-      { name: 'Openbox compositor & window decoration tuning', completed: true },
-      { name: 'Giri Dock application launcher shelf', completed: true },
-      { name: 'Top status bar with battery, network, clock applets', completed: true },
-      { name: 'Application search indexer & launcher refinement', completed: false }
-    ]
+    id: 4,
+    phase: 'Phase 2 Architecture',
+    title: 'Native C17 System Libraries & C++20/Qt 6 GlassKit',
+    status: 'Phase 2 Native',
+    summary:
+      'Standalone CMake workspace delivering compiled C17 hardware/system interfaces and Qt 6 GlassKit visual tokens alongside GoogleTest coverage. Not yet packaged into the ISO.',
+    items: [
+      { label: 'libgirihw (C17 sysfs, procfs, udev, GPU & battery inspection)', state: 'done' },
+      { label: 'libgirisys (C17 D-Bus, PipeWire/audio, and X11 utilities)', state: 'done' },
+      { label: 'Giri GlassKit (C++20 / Qt 6 Full, Restrained & SolidFallback tiers)', state: 'done' },
+      { label: 'Debian .deb packaging & ISO integration after Genesis 0.1 tag', state: 'pending' },
+    ],
+    repoReference: 'CMakeLists.txt & native/',
   },
   {
-    id: 'm5-stabilization',
-    quarter: 'Milestone 5 — Current',
-    title: 'Genesis 0.1 ISO Stabilization & Virtualization Validation',
-    summary: 'Rigorous VM validation on VirtualBox, VMware, and QEMU/KVM, addressing display server handoffs, audio daemon stability, and installer edge cases.',
-    status: 'In Progress',
-    progressPercent: 65,
-    verificationEvidence: 'Branch `feature/genesis-stabilization` tracking live corrective audits and VM guest test passes.',
-    deliverables: [
-      { name: 'VirtualBox Guest Additions auto-integration', completed: true },
-      { name: 'Display resolution auto-negotiation on VM boot', completed: true },
-      { name: 'Clean Plymouth to Xorg desktop transition without flashing', completed: false },
-      { name: 'End-to-end VM installation pass verification test suite', completed: false }
-    ]
-  },
-  {
-    id: 'm6-control-center',
-    quarter: 'Milestone 6 — Q1 2027',
-    title: 'Giri Control Center & Quick Settings',
-    summary: 'Unified flyout for volume sliders, network connections, Bluetooth discovery, night light temperature, and system power management.',
+    id: 5,
+    phase: 'Applications',
+    title: 'Giri Store & Cross-Format Compatibility Polish',
     status: 'Planned',
-    progressPercent: 0,
-    deliverables: [
-      { name: 'PipeWire audio sink and source selector flyout', completed: false },
-      { name: 'NetworkManager Wi-Fi / VPN drawer', completed: false },
-      { name: 'Night color temperature scheduler', completed: false },
-      { name: 'Power profile selector (Battery Saver, Balanced, Performance)', completed: false }
-    ]
+    summary:
+      'Refine native Debian APT + Flatpak integration in Giri Store while maturing experimental Giri Bridge (Wine) and researching Wayland requirements for Giri Mobile.',
+    items: [
+      { label: 'Production-hardened Giri Store APT + Flatpak transactions', state: 'pending' },
+      { label: 'Improved Giri Bridge prefix templates & DXVK diagnostics', state: 'pending' },
+      { label: 'Wayland session architecture for future Giri Mobile runtime compatibility', state: 'pending' },
+    ],
+    repoReference: 'system/giri-store/ & compatibility/',
   },
   {
-    id: 'm7-store',
-    quarter: 'Milestone 7 — Q2 2027',
-    title: 'Giri Store & Flatpak Package Management',
-    summary: 'Curated graphical software center supporting sandboxed Flatpak installations, Debian APT packages, and automatic update scheduling.',
+    id: 6,
+    phase: 'Long-Term Evolution',
+    title: 'Wayland Compositor Transition & Native Desktop Daemons',
     status: 'Planned',
-    progressPercent: 0,
-    deliverables: [
-      { name: 'Flathub repository integration backend', completed: false },
-      { name: 'Curated app categories (Developer, Design, Office, Games)', completed: false },
-      { name: 'Fine-grained permission toggles for webcam, mic, filesystem', completed: false },
-      { name: 'Background non-disruptive update caching', completed: false }
-    ]
+    summary:
+      'Progressive migration from Python + Openbox/X11 session tooling toward native compiled Qt 6 / C++20 components and modern Wayland display protocols.',
+    items: [
+      { label: 'Gradual replacement of Python shell applets with compiled native daemons', state: 'pending' },
+      { label: 'wlroots / Wayland compositor evaluation for modern multi-monitor scaling', state: 'pending' },
+      { label: 'Automated Btrfs snapshot & rollback menu integration', state: 'pending' },
+    ],
+    repoReference: 'Long-term Architecture Roadmap',
   },
-  {
-    id: 'm8-compat',
-    quarter: 'Milestone 8 — Q2 2027',
-    title: 'Gaming & Windows Software Compatibility',
-    summary: 'Streamline Proton, Wine, and DXVK setup to provide seamless execution of Windows productivity utilities and Steam games.',
-    status: 'Planned',
-    progressPercent: 0,
-    deliverables: [
-      { name: 'One-click Wine container configuration wizard', completed: false },
-      { name: 'Vulkan and Mesa GPU driver verification engine', completed: false },
-      { name: 'GameMode CPU scheduling daemon integration', completed: false },
-      { name: 'Controller autoconfig for Sony and Xbox gamepads', completed: false }
-    ]
-  },
-  {
-    id: 'm9-backup',
-    quarter: 'Milestone 9 — Q3 2027',
-    title: 'Giri Backup & Point-in-Time System Recovery',
-    summary: 'Instant Btrfs snapshot management accessible directly from the Giri GRUB theme for zero-downtime rollbacks after problematic updates.',
-    status: 'Planned',
-    progressPercent: 0,
-    deliverables: [
-      { name: 'Automated pre-update snapshot creation', completed: false },
-      { name: 'Grub bootloader sub-menu for booting historical snapshots', completed: false },
-      { name: 'Desktop GUI for scheduling incremental backups', completed: false },
-      { name: 'Encrypted USB external drive backup archive export', completed: false }
-    ]
-  },
-  {
-    id: 'm10-rc',
-    quarter: 'Milestone 10 — Q3/Q4 2027',
-    title: 'Release Candidate (Genesis 0.1 RC1) & Public ISO Launch',
-    summary: 'Public release validation, community testing bug bounty, verified ISO checksum publication on GitHub Releases, and official installer media guides.',
-    status: 'Planned',
-    progressPercent: 0,
-    deliverables: [
-      { name: 'Multi-hardware bare metal test matrix validation (Intel/AMD)', completed: false },
-      { name: 'Cryptographic GPG key signing of release checksums', completed: false },
-      { name: 'Official GitHub Releases hosting for public ISO images', completed: false },
-      { name: 'Public feedback and bug triage forum launch', completed: false }
-    ]
-  }
 ];

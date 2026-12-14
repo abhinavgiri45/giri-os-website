@@ -1,73 +1,104 @@
-export interface SystemTelemetry {
-  currentMilestone: string;
-  milestonePhase: string;
-  kernelVersion: string;
-  baseDistro: string;
-  activeBranch: string;
-  osRepository: string;
-  websiteRepository: string;
-  buildStatus: 'Passing (Internal Tests)' | 'Running' | 'Failed';
-  vmTestingStatus: 'Verified (VirtualBox / QEMU)' | 'In Progress' | 'Untested';
-  bareMetalStatus: 'Scheduled for Release Candidate' | 'In Progress' | 'Verified';
-  lastAuditDate: string;
-  trackedIssuesCount: number;
+export interface SubsystemStatus {
+  name: string;
+  scope: 'ISO Target (Genesis 0.1)' | 'Standalone Phase 2' | 'Experimental Track';
+  state: 'Stabilizing' | 'Compiled Standalone' | 'Experimental' | 'Inactive on ISO';
+  notes: string;
 }
 
-export const GIRI_STATUS_DATA: SystemTelemetry = {
-  currentMilestone: 'Genesis 0.1 Stabilization',
-  milestonePhase: 'Milestone 5 of 10',
-  kernelVersion: 'Linux 6.1.0-26-amd64 (Debian 12 Bookworm)',
-  baseDistro: 'Debian GNU/Linux 12 (Bookworm)',
-  activeBranch: 'feature/genesis-stabilization',
-  osRepository: 'abhinavgiri45/giri-os',
-  websiteRepository: 'abhinavgiri45/giri-os-website',
-  buildStatus: 'Passing (Internal Tests)',
-  vmTestingStatus: 'Verified (VirtualBox / QEMU)',
-  bareMetalStatus: 'Scheduled for Release Candidate',
-  lastAuditDate: 'November 2026',
-  trackedIssuesCount: 2
-};
+export interface VerifiedCommit {
+  hash: string;
+  date: string;
+  message: string;
+  area: string;
+}
 
-export const RECENT_COMMITS = [
+export const SYSTEM_STATUS_MATRIX: SubsystemStatus[] = [
   {
-    hash: 'a7f3c19',
-    message: 'Stabilize live-build ISO configuration hooks and Calamares branding',
-    branch: 'feature/genesis-stabilization',
-    date: 'Recent'
+    name: 'Debian 12 Live-Build & Linux 6.1 LTS Base',
+    scope: 'ISO Target (Genesis 0.1)',
+    state: 'Stabilizing',
+    notes: 'Hybrid UEFI/BIOS bootloader pipeline updated; awaiting final repeatable ISO test validation.',
   },
   {
-    hash: 'e4b9d02',
-    message: 'Fine-tune Giri Space desktop shell panel applets and battery metrics',
-    branch: 'feature/genesis-stabilization',
-    date: 'Recent'
+    name: 'Giri Space Shell (Openbox / Picom / Panels)',
+    scope: 'ISO Target (Genesis 0.1)',
+    state: 'Stabilizing',
+    notes: 'Top bar, floating dock, quick settings, launcher, and session recovery active under X11 stabilization.',
   },
   {
-    hash: '8c21a4f',
-    message: 'Integrate Giri Plymouth boot animation and high-DPI Grub theme',
-    branch: 'feature/genesis-stabilization',
-    date: 'Recent'
+    name: 'Giri Files & PAM Lock Screen',
+    scope: 'ISO Target (Genesis 0.1)',
+    state: 'Stabilizing',
+    notes: 'Core workflows implemented in Python/GTK; hardening keyboard flow and PAM authentication.',
   },
   {
-    hash: '3d8e5b1',
-    message: 'Initial project setup: debian live-build framework with Openbox shell',
-    branch: 'main',
-    date: 'Initial'
-  }
+    name: 'Giri Installer & Calamares Partitioning',
+    scope: 'ISO Target (Genesis 0.1)',
+    state: 'Stabilizing',
+    notes: 'Welcome flow and Calamares theme configured; storage edge-case testing active before public release.',
+  },
+  {
+    name: 'Giri Store (APT + Flatpak Catalog)',
+    scope: 'ISO Target (Genesis 0.1)',
+    state: 'Stabilizing',
+    notes: 'UI browsing active; aligning PolicyKit helpers and package install error recovery.',
+  },
+  {
+    name: 'Native Libraries (libgirihw / libgirisys) & Giri GlassKit',
+    scope: 'Standalone Phase 2',
+    state: 'Compiled Standalone',
+    notes: 'Builds via root CMakeLists.txt with C17/C++20/Qt 6 & GTest; packaging/debian/ integration follows Genesis 0.1.',
+  },
+  {
+    name: 'Giri Bridge (Wine Prefix Manager)',
+    scope: 'Experimental Track',
+    state: 'Experimental',
+    notes: 'Functional prefix launcher prototype; compatibility depends on Wine runtime support per Windows binary.',
+  },
+  {
+    name: 'Giri Mobile (Waydroid Android Track)',
+    scope: 'Experimental Track',
+    state: 'Inactive on ISO',
+    notes: 'UI and input-map prototype exists in compatibility/giri-mobile/; disabled on Debian 12 X11 ISO builds.',
+  },
 ];
 
-export const TRACKED_BUGS = [
+// Ground-truth commits recorded from abhinavgiri45/giri-os
+export const VERIFIED_COMMITS: VerifiedCommit[] = [
   {
-    id: 'GIRI-BUG-01',
-    severity: 'Medium',
-    component: 'Giri Space Launcher',
-    description: 'Fuzzy search indexer optimization for sub-5ms lookup latency across extensive desktop menus.',
-    status: 'In Progress (Active Refactoring)'
+    hash: '1f9675c',
+    date: '2026-12-09',
+    message: 'feat(giri-os): introduce native Phase 2 system foundations',
+    area: 'Native C17 / Qt 6',
   },
   {
-    id: 'GIRI-BUG-02',
-    severity: 'Low',
-    component: 'Multi-Monitor Display',
-    description: 'Automatic xrandr display persistence across cold reboots on legacy discrete GPUs.',
-    status: 'Investigating'
-  }
+    hash: 'a320816',
+    date: '2026-11-18',
+    message: 'fix(build): restore canonical --bootloader syslinux for live-build isohybrid binary creation',
+    area: 'ISO Build Pipeline',
+  },
+  {
+    hash: '517dc16',
+    date: '2026-11-18',
+    message: 'fix(build): use singular --bootloader flag in auto/config for live-build compatibility',
+    area: 'ISO Build Pipeline',
+  },
+  {
+    hash: '031b6ca',
+    date: '2026-11-18',
+    message: 'fix(stability): enable hybrid UEFI/BIOS bootloader, Plymouth DRM release override, and fail-safe session crash recovery',
+    area: 'Boot & Session',
+  },
+  {
+    hash: '3d230a1',
+    date: '2026-11-17',
+    message: 'fix(build): remove dangling symlinks before copying bootloader binaries',
+    area: 'ISO Build Pipeline',
+  },
+  {
+    hash: '638fd21',
+    date: '2026-11-17',
+    message: 'fix(ci): format python inline verification script in build workflow',
+    area: 'CI & Verification',
+  },
 ];

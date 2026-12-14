@@ -1,157 +1,87 @@
 import React from 'react';
-import { GIRI_EDITIONS } from '../data/editions';
-import { Cpu, HardDrive, Monitor, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { EDITIONS_DATA } from '../data/editions';
+import { PageHeader } from '../components/PageHeader';
+import { StatusBadge } from '../components/StatusBadge';
+import { StaggerGrid, StaggerItem } from '../components/motion/MotionPrimitives';
 
 interface EditionsPageProps {
-  navigate: (path: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const EditionsPage: React.FC<EditionsPageProps> = ({ navigate }) => {
+export const EditionsPage: React.FC<EditionsPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mb-14">
-          <span className="text-xs font-semibold tracking-widest text-giri-blue dark:text-cyan-400 ">
-            Distribution Lineup
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-giri-text mt-2">
-            Targeted Giri OS Editions
-          </h1>
-          <p className="mt-4 text-base text-giri-muted leading-relaxed">
-            Giri OS provides tailored software profiles designed around specific hardware constraints and computing goals. No artificial limitations, no paid subscription tiers.
-          </p>
-        </div>
+    <div className="bg-giri-bg theme-transition">
+      <PageHeader
+        eyebrow="System Configurations"
+        title="Editions & Engineering Targets"
+        description="Compare the primary Debian 12 Genesis Desktop stabilization target alongside the Phase 2 native C17/Qt 6 workspace and future minimal footprint builds."
+        badgeText="x86_64 Architecture"
+        badgeTone="cyan"
+        onNavigate={onNavigate}
+      />
 
-        {/* Editions Stack */}
-        <div className="space-y-12">
-          {GIRI_EDITIONS.map((ed) => (
-            <div
-              key={ed.id}
-              className="glass-panel p-8 sm:p-10 rounded-3xl border border-giri-border relative overflow-hidden"
-            >
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-giri-border">
+      <section className="py-16 sm:py-24 bg-giri-bgSecondary theme-transition">
+        <StaggerGrid className="giri-container grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {EDITIONS_DATA.map((edition) => (
+            <StaggerItem key={edition.id} className="h-full">
+              <article className="giri-panel-interactive flex h-full flex-col justify-between p-6 sm:p-7">
                 <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-giri-blue/10 text-giri-blue dark:text-cyan-400 border border-giri-blue/30">
-                      {ed.badge}
-                    </span>
-                    <span className="text-xs font-mono text-giri-muted font-medium">
-                      Status: {ed.status}
-                    </span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-giri-text">{ed.name}</h2>
-                  <p className="text-xs sm:text-sm text-giri-blue dark:text-cyan-300 font-mono mt-1">Version: {ed.version}</p>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => navigate('/downloads')}
-                    className="aureon-button text-xs py-2.5 px-5"
-                  >
-                    <span>Download Centre</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Description & Target Audience */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8 text-sm">
-                <div>
-                  <h3 className="text-xs font-semibold tracking-wider  text-giri-muted mb-2">
-                    Overview
-                  </h3>
-                  <p className="text-giri-muted leading-relaxed">{ed.description}</p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-semibold tracking-wider  text-giri-muted mb-2">
-                    Target Audience
-                  </h3>
-                  <p className="text-giri-muted leading-relaxed">{ed.targetAudience}</p>
-                </div>
-              </div>
-
-              {/* Hardware Requirements Matrix */}
-              <div className="rounded-md bg-giri-surface border border-giri-border p-6 mb-8">
-                <h3 className="text-xs font-bold tracking-wider  text-giri-text mb-4 flex items-center gap-2">
-                  <Cpu className="w-4 h-4 text-giri-blue dark:text-cyan-400" />
-                  <span>Hardware Requirements</span>
-                </h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Minimum */}
-                  <div className="p-4 rounded-md bg-giri-surface2 border border-giri-border">
-                    <span className="text-xs font-bold text-amber-500 dark:text-amber-400  tracking-wider">
-                      Minimum (Entry Level)
-                    </span>
-                    <ul className="mt-3 space-y-2 text-xs text-giri-muted">
-                      <li className="flex items-center gap-2">
-                        <Cpu className="w-3.5 h-3.5 text-giri-muted shrink-0" />
-                        <span>CPU: {ed.minimumRequirements.cpu}</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <HardDrive className="w-3.5 h-3.5 text-giri-muted shrink-0" />
-                        <span>RAM: <strong className="text-giri-text">{ed.minimumRequirements.ram}</strong></span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <HardDrive className="w-3.5 h-3.5 text-giri-muted shrink-0" />
-                        <span>Storage: {ed.minimumRequirements.storage}</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Monitor className="w-3.5 h-3.5 text-giri-muted shrink-0" />
-                        <span>Display: {ed.minimumRequirements.display}</span>
-                      </li>
-                    </ul>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <StatusBadge tone={edition.statusTone} text={edition.status} />
                   </div>
 
-                  {/* Recommended */}
-                  <div className="p-4 rounded-md bg-giri-surface2 border border-giri-border">
-                    <span className="text-xs font-bold text-emerald-500 dark:text-emerald-400  tracking-wider">
-                      Recommended (Optimal Experience)
-                    </span>
-                    <ul className="mt-3 space-y-2 text-xs text-giri-muted">
-                      <li className="flex items-center gap-2">
-                        <Cpu className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                        <span>CPU: {ed.recommendedRequirements.cpu}</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <HardDrive className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                        <span>RAM: <strong className="text-giri-text">{ed.recommendedRequirements.ram}</strong></span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <HardDrive className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                        <span>Storage: {ed.recommendedRequirements.storage}</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Monitor className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                        <span>Display: {ed.recommendedRequirements.display}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+                  <h2 className="mt-4 font-display text-2xl font-bold text-giri-text">
+                    {edition.name}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-giri-secondary">
+                    {edition.description}
+                  </p>
 
-              {/* Software Bundled */}
-              <div>
-                <h3 className="text-xs font-semibold tracking-wider  text-giri-muted mb-3">
-                  Included Subsystems & Components
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {ed.includedSoftware.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-2 text-xs text-giri-text p-2.5 rounded-md bg-giri-surface border border-giri-border"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-giri-blue dark:text-cyan-400 shrink-0" />
-                      <span>{item}</span>
+                  <dl className="mt-5 space-y-2 border-y border-giri-border py-4 text-xs">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-giri-muted">Base</dt>
+                      <dd className="font-mono text-giri-text text-right">{edition.base}</dd>
                     </div>
-                  ))}
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-giri-muted">Kernel</dt>
+                      <dd className="font-mono text-giri-text text-right">{edition.kernel}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-giri-muted">Stack</dt>
+                      <dd className="font-mono text-giri-accentText text-right">{edition.desktopStack}</dd>
+                    </div>
+                  </dl>
+
+                  <ul className="mt-5 space-y-2">
+                    {edition.included.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-giri-secondary">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-giri-accentText" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            </div>
+
+                <div className="mt-6 border-t border-giri-border pt-4 space-y-4">
+                  <p className="text-xs text-giri-muted">{edition.notes}</p>
+                  <a
+                    href="/downloads"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/downloads');
+                    }}
+                    className="group giri-btn-secondary w-full justify-center text-xs"
+                  >
+                    <span>Inspect Release Status</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
-      </div>
+        </StaggerGrid>
+      </section>
     </div>
   );
 };

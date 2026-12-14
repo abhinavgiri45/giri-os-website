@@ -1,164 +1,135 @@
 import React, { useState } from 'react';
-import { GIRI_FEATURES, FeatureStatus } from '../data/features';
-import { StatusBadge } from '../components/StatusBadge';
-import { 
-  LayoutGrid, 
-  Layers, 
-  Search, 
-  Sliders, 
-  Sparkles, 
-  Terminal, 
-  FolderTree, 
-  ShoppingBag, 
-  Code, 
-  Share2, 
-  Gamepad2, 
-  HardDrive, 
-  Bot,
-  Filter
-} from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { FEATURES_DATA, ComponentMaturity } from '../data/features';
+import { PageHeader } from '../components/PageHeader';
+import { StatusBadge, BadgeTone } from '../components/StatusBadge';
+import { GIRI_SPRING, StaggerGrid, StaggerItem } from '../components/motion/MotionPrimitives';
 
-export const FeaturesPage: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedStatus, setSelectedStatus] = useState<string>('All');
+interface FeaturesPageProps {
+  onNavigate: (path: string) => void;
+}
 
-  const categories = ['All', 'Desktop Experience', 'System Architecture', 'Productivity', 'Ecosystem'];
-  const statuses = ['All', 'Available', 'In Development', 'Planned'];
+const CATEGORIES = ['All', 'Desktop Shell', 'Native Platform', 'Applications', 'System & Boot'] as const;
 
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'LayoutGrid': return <LayoutGrid className="w-5 h-5" />;
-      case 'Layers': return <Layers className="w-5 h-5" />;
-      case 'Search': return <Search className="w-5 h-5" />;
-      case 'Sliders': return <Sliders className="w-5 h-5" />;
-      case 'Sparkles': return <Sparkles className="w-5 h-5" />;
-      case 'Terminal': return <Terminal className="w-5 h-5" />;
-      case 'FolderTree': return <FolderTree className="w-5 h-5" />;
-      case 'ShoppingBag': return <ShoppingBag className="w-5 h-5" />;
-      case 'Code': return <Code className="w-5 h-5" />;
-      case 'Share2': return <Share2 className="w-5 h-5" />;
-      case 'Gamepad2': return <Gamepad2 className="w-5 h-5" />;
-      case 'HardDrive': return <HardDrive className="w-5 h-5" />;
-      case 'Bot': return <Bot className="w-5 h-5" />;
-      default: return <LayoutGrid className="w-5 h-5" />;
-    }
-  };
+const MATURITY_TONE: Record<ComponentMaturity, BadgeTone> = {
+  'Implemented Prototype': 'emerald',
+  'In Stabilization': 'cyan',
+  'Phase 2 Native (Not in ISO)': 'blue',
+  Experimental: 'amber',
+  Planned: 'slate',
+};
 
-  const filteredFeatures = GIRI_FEATURES.filter((item) => {
-    const matchCategory = selectedCategory === 'All' || item.category === selectedCategory;
-    const matchStatus = selectedStatus === 'All' || item.status === selectedStatus;
-    return matchCategory && matchStatus;
-  });
+export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
+  const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('All');
+
+  const filtered =
+    selectedCategory === 'All'
+      ? FEATURES_DATA
+      : FEATURES_DATA.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
-        <div className="max-w-3xl mb-12">
-          <span className="text-xs font-semibold tracking-widest text-giri-blue dark:text-cyan-400 ">
-            Feature Catalog
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-giri-text mt-2">
-            The Giri OS Component Ecosystem
-          </h1>
-          <p className="mt-4 text-base text-giri-muted leading-relaxed">
-            Every layer of Giri OS is designed to be modular, fast, and transparent. We provide honest development status indicators for all subsystem components.
-          </p>
-        </div>
+    <div className="bg-giri-bg theme-transition">
+      <PageHeader
+        eyebrow="System Architecture & Capabilities"
+        title="Features & Subsystem Matrix"
+        description="Every Giri OS desktop shell module, standalone native library, compatibility tool, and build component documented by verified source-tree maturity."
+        badgeText="Debian 12 Bookworm · x86_64"
+        badgeTone="cyan"
+        onNavigate={onNavigate}
+        actions={
+          <a
+            href="/features/application-ecosystem"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/features/application-ecosystem');
+            }}
+            className="group giri-btn-secondary"
+          >
+            <span>Application Ecosystem</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+          </a>
+        }
+      />
 
-        {/* Filter Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-md bg-giri-surface border border-giri-border mb-10 shadow-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-giri-muted flex items-center gap-1 mr-1">
-              <Filter className="w-3.5 h-3.5" />
-              <span>Category:</span>
-            </span>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
-                  selectedCategory === cat
-                    ? 'bg-giri-blue/15 text-giri-blue dark:text-cyan-300 border border-giri-blue/30 shadow-sm'
-                    : 'text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/5'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+      <section className="py-16 sm:py-24 bg-giri-bgSecondary theme-transition">
+        <div className="giri-container">
+          <div
+            role="tablist"
+            aria-label="Filter subsystems by layer"
+            className="flex gap-2 overflow-x-auto pb-4"
+          >
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative z-10 shrink-0 min-h-[44px] rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                    active
+                      ? 'border-giri-accent/45 text-giri-text'
+                      : 'border-giri-border bg-giri-surface text-giri-muted hover:border-giri-borderStrong hover:text-giri-text'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="features-cat-pill"
+                      transition={GIRI_SPRING}
+                      className="absolute inset-0 -z-10 rounded-lg bg-giri-surfaceSubtle shadow-sm"
+                    />
+                  )}
+                  {category}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-giri-muted mr-1">Status:</span>
-            {statuses.map((stat) => (
-              <button
-                key={stat}
-                onClick={() => setSelectedStatus(stat)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
-                  selectedStatus === stat
-                    ? 'bg-giri-violet/15 text-giri-violet border border-giri-violet/30 shadow-sm'
-                    : 'text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/5'
-                }`}
-              >
-                {stat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Features Grid or Empty State */}
-        {filteredFeatures.length === 0 ? (
-          <div className="glass-panel p-12 rounded-3xl border border-giri-border text-center max-w-lg mx-auto">
-            <Filter className="w-10 h-10 text-giri-blue dark:text-cyan-400 mx-auto mb-3 opacity-60" />
-            <h3 className="text-lg font-bold text-giri-text mb-2">No Components Found</h3>
-            <p className="text-xs text-giri-muted leading-relaxed mb-6">
-              No Giri OS components currently match the &ldquo;{selectedCategory}&rdquo; category with &ldquo;{selectedStatus}&rdquo; status.
-            </p>
-            <button
-              onClick={() => { setSelectedCategory('All'); setSelectedStatus('All'); }}
-              className="aureon-button text-xs py-2 px-5"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredFeatures.map((feat) => (
-              <div
-                key={feat.id}
-                className="glass-card p-6 rounded-md flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-md bg-giri-surface2 border border-giri-border flex items-center justify-center text-giri-blue dark:text-cyan-400">
-                      {getIcon(feat.icon)}
+          <StaggerGrid key={selectedCategory} className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {filtered.map((item) => (
+              <StaggerItem key={item.id} className="h-full">
+                <article className="giri-panel-interactive flex h-full flex-col justify-between p-6 sm:p-7">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs uppercase tracking-wider text-giri-muted">
+                        {item.category}
+                      </span>
+                      <StatusBadge
+                        tone={MATURITY_TONE[item.maturity]}
+                        text={item.badgeText}
+                      />
                     </div>
-                    <StatusBadge status={feat.status as FeatureStatus} />
+
+                    <h2 className="mt-3 font-display text-2xl font-bold text-giri-text">
+                      {item.name}
+                    </h2>
+
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-giri-secondary">
+                      {item.details}
+                    </p>
+
+                    <ul className="mt-5 space-y-2 border-t border-giri-border pt-4">
+                      {item.specs.map((spec) => (
+                        <li key={spec} className="flex items-start gap-2.5 text-sm text-giri-secondary">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-giri-accentText" aria-hidden="true" />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <h3 className="text-lg font-bold text-giri-text">{feat.name}</h3>
-                  <p className="text-xs font-medium text-giri-blue dark:text-cyan-400/90 mb-2">{feat.tagline}</p>
-                  <p className="text-xs text-giri-muted leading-relaxed mb-6">{feat.description}</p>
-                </div>
-
-                <div>
-                  <h3 className="text-xs  tracking-wider font-semibold text-giri-muted mb-2">
-                    Technical Highlights
-                  </h3>
-                  <ul className="space-y-1.5 text-xs text-giri-muted pt-2 border-t border-giri-border">
-                    {feat.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-giri-blue dark:bg-cyan-400 mt-1.5 shrink-0" />
-                        <span className="leading-snug">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-giri-border pt-4 font-mono text-xs">
+                    <span className="text-giri-accentText">{item.stack}</span>
+                    <span className="text-giri-muted">path: {item.repoPath}</span>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
-        )}
-      </div>
+          </StaggerGrid>
+        </div>
+      </section>
     </div>
   );
 };

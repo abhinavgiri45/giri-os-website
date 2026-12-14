@@ -1,240 +1,186 @@
-import React, { useState } from 'react';
-import { GIRI_DOWNLOADS_DATA } from '../data/downloads';
-import { 
-  AlertTriangle, 
-  ExternalLink, 
-  Cpu, 
-  HardDrive, 
-  ShieldCheck, 
-  Copy, 
-  Check, 
-  BookOpen 
-} from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight, AlertCircle, CheckCircle2, Terminal } from 'lucide-react';
+import { RELEASE_STATUS, SYSTEM_REQUIREMENTS } from '../data/downloads';
+import { DEV_GUIDES } from '../data/developers';
+import { PageHeader } from '../components/PageHeader';
+import { StatusBadge } from '../components/StatusBadge';
+import { CodeBlock } from '../components/CodeBlock';
+import { RevealSection } from '../components/motion/MotionPrimitives';
 
 interface DownloadsPageProps {
-  navigate: (path: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const DownloadsPage: React.FC<DownloadsPageProps> = ({ navigate }) => {
-  const d = GIRI_DOWNLOADS_DATA;
-  const [copied, setCopied] = useState(false);
-
-  const copyVerifyCmd = () => {
-    navigator.clipboard.writeText('echo "aaebbc5d8c6671a340503f223e5b099f67ca0fdc06906a4a0fcc00d584058d45 *giri-os-0.1-genesis-installable-amd64.iso" | sha256sum --check');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
+export const DownloadsPage: React.FC<DownloadsPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mb-12">
-          <span className="text-xs font-semibold tracking-widest text-giri-blue dark:text-cyan-400 ">
-            Release Validation
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-giri-text mt-2">
-            Giri OS Official Downloads
-          </h1>
-          <p className="mt-4 text-base text-giri-muted leading-relaxed">
-            Acquire verified, cryptographic release images of Giri OS. We utilize GitHub Releases to distribute bit-exact ISO files with published SHA-256 digests.
-          </p>
-        </div>
+    <div className="bg-giri-bg theme-transition">
+      <PageHeader
+        eyebrow="Distribution & Release Status"
+        title="Get Giri OS"
+        description="Giri OS 0.1 Genesis is currently undergoing active pre-release stabilization. No public ISO image has been published yet — source builds and local live-build verification remain open on GitHub."
+        badgeText="Pre-Release Stabilization"
+        badgeTone="amber"
+        onNavigate={onNavigate}
+        actions={
+          <a
+            href={RELEASE_STATUS.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group giri-btn-primary"
+          >
+            <span>Inspect OS Repository</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
+        }
+      />
 
-        {/* Primary Development Notice Banner as mandated */}
-        <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-amber-500/10 border border-amber-500/30 backdrop-blur-xl relative overflow-hidden shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="p-3 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
-              <AlertTriangle className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-giri-text mb-1">
-                Giri OS is currently under development. Official downloads will be available after release validation.
-              </h2>
-              <p className="text-xs sm:text-sm text-giri-muted leading-relaxed mt-2">
-                The development team is actively stabilizing the <strong>Genesis 0.1</strong> live-build ISO on branch{' '}
-                <code className="px-2 py-0.5 rounded bg-black/5 dark:bg-black/40 font-mono text-giri-blue dark:text-cyan-300">
-                  feature/genesis-stabilization
-                </code>
-                . In accordance with our honesty principles, no placeholder or speculative download binaries are provided until end-to-end VM and hardware testing concludes successfully.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 mt-4">
-                <button
-                  onClick={() => navigate('/status')}
-                  className="umbra-button text-xs py-2 px-4"
-                >
-                  <span>View Development Telemetry</span>
-                </button>
-                <button
-                  onClick={() => navigate('/docs#virtualbox')}
-                  className="umbra-button text-xs py-2 px-4 flex items-center gap-1.5"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-giri-blue dark:text-cyan-400" />
-                  <span>VirtualBox Testing Guide</span>
-                </button>
-                <a
-                  href={d.githubReleasesUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-semibold text-giri-blue dark:text-cyan-400 hover:text-giri-text transition-colors"
-                >
-                  <span>Monitor GitHub Releases</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Release Specification Box */}
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-giri-border mb-16">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-giri-border">
-            <div>
-              <span className="text-xs font-bold font-mono text-giri-blue dark:text-cyan-400  tracking-wider">
-                Release Profile Preview
-              </span>
-              <h3 className="text-2xl font-bold text-giri-text mt-1">
-                Giri OS {d.version} ({d.edition})
-              </h3>
-              <p className="text-xs text-giri-muted mt-1">Target Architecture: {d.architecture}</p>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-giri-blue/15 text-giri-blue dark:text-cyan-300 border border-giri-blue/30">
-                {d.status}
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-8">
-            <div className="p-4 rounded-md bg-giri-surface border border-giri-border">
-              <span className="text-xs text-giri-muted">Target Release Phase</span>
-              <div className="text-sm font-bold text-giri-text mt-1">{d.releaseDate}</div>
-            </div>
-            <div className="p-4 rounded-md bg-giri-surface border border-giri-border">
-              <span className="text-xs text-giri-muted">Estimated ISO Size</span>
-              <div className="text-sm font-bold font-mono text-giri-blue dark:text-cyan-400 mt-1">{d.estimatedSize}</div>
-            </div>
-            <div className="p-4 rounded-md bg-giri-surface border border-giri-border">
-              <span className="text-xs text-giri-muted">Installer Engine</span>
-              <div className="text-sm font-bold text-giri-text mt-1">Calamares OEM Engine</div>
-            </div>
-            <div className="p-4 rounded-md bg-giri-surface border border-giri-border">
-              <span className="text-xs text-giri-muted">Kernel Base</span>
-              <div className="text-sm font-bold font-mono text-giri-text mt-1">Linux 6.1 LTS</div>
-            </div>
-          </div>
-
-          {/* SHA256 Verification Protocol */}
-          <div className="p-5 rounded-md bg-giri-surface2 border border-giri-border">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
-                <h3 className="text-xs font-bold  tracking-wider text-giri-text">
-                  Cryptographic Checksum Verification (SHA-256)
-                </h3>
-              </div>
-              <button
-                onClick={copyVerifyCmd}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono text-giri-blue dark:text-cyan-400 hover:text-giri-text bg-giri-blue/10 hover:bg-giri-blue/20 transition-colors"
-                aria-label="Copy verification command"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-            <p className="text-xs text-giri-muted mb-3">
-              Always verify the cryptographic signature of your downloaded ISO before flashing to USB:
-            </p>
-            <div className="p-3 rounded-md bg-black/5 dark:bg-black/60 font-mono text-xs text-giri-blue dark:text-cyan-300 break-all select-all flex items-center justify-between border border-giri-border">
-              <code>echo "aaebbc5d8c6671a340503f223e5b099f67ca0fdc06906a4a0fcc00d584058d45 *giri-os-0.1-genesis-installable-amd64.iso" | sha256sum --check</code>
-            </div>
-            <p className="text-xs text-giri-muted mt-2">
-              *{d.sha256Placeholder}
-            </p>
-          </div>
-        </div>
-
-        {/* System Requirements */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-giri-text mb-6 flex items-center gap-2">
-            <Cpu className="w-6 h-6 text-giri-blue dark:text-cyan-400" />
-            <span>Target Hardware Requirements</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="glass-card p-6 rounded-md border border-giri-border">
-              <span className="text-xs font-bold text-amber-500 dark:text-amber-400  tracking-wider">
-                Minimum Requirements (Entry Level)
-              </span>
-              <ul className="mt-4 space-y-2.5 text-xs text-giri-muted">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  <span>CPU: {d.systemRequirements.minCpu}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  <span>RAM: <strong className="text-giri-text">{d.systemRequirements.minRam}</strong></span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  <span>Disk: {d.systemRequirements.minStorage}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  <span>GPU: {d.systemRequirements.gpu}</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="glass-card p-6 rounded-md border border-giri-border">
-              <span className="text-xs font-bold text-emerald-500 dark:text-emerald-400  tracking-wider">
-                Recommended Requirements (Fluid Multitasking)
-              </span>
-              <ul className="mt-4 space-y-2.5 text-xs text-giri-muted">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>CPU: {d.systemRequirements.recCpu}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>RAM: <strong className="text-giri-text">{d.systemRequirements.recRam}</strong></span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>Disk: {d.systemRequirements.recStorage}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>Display: 1080p Full HD or higher</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Step-by-Step Installation Roadmap */}
-        <div>
-          <h3 className="text-2xl font-bold text-giri-text mb-6 flex items-center gap-2">
-            <HardDrive className="w-6 h-6 text-giri-blue dark:text-cyan-400" />
-            <span>Preparation & Installation Process</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {d.installationSteps.map((step) => (
-              <div key={step.step} className="glass-card p-6 rounded-md flex flex-col justify-between">
-                <div>
-                  <div className="w-8 h-8 rounded-md bg-giri-blue/10 text-giri-blue dark:text-cyan-400 border border-giri-blue/25 flex items-center justify-center font-bold text-xs mb-4">
-                    0{step.step}
+      <section className="py-16 sm:py-24 bg-giri-bgSecondary theme-transition">
+        <div className="giri-container space-y-12">
+          <RevealSection>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7 giri-panel border-amber-500/40 dark:border-amber-500/30 p-6 sm:p-8 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-amber-700 dark:text-amber-300">
+                    <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider">
+                      Public ISO Download Unavailable
+                    </span>
                   </div>
-                  <h3 className="text-sm font-bold text-giri-text mb-2">{step.title}</h3>
-                  <p className="text-xs text-giri-muted leading-relaxed">{step.description}</p>
+                  <StatusBadge tone="cyan" text={RELEASE_STATUS.branch} />
+                </div>
+
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-giri-text">
+                  0.1 Genesis is in active stabilization before public release.
+                </h2>
+
+                <p className="text-sm sm:text-base leading-relaxed text-giri-secondary">
+                  A public bootable ISO image will only be hosted once hybrid bootloader behavior,
+                  PolicyKit permissions, installer partitioning, and session crash recovery
+                  pass verifiable end-to-end tests. We intentionally withhold premature download
+                  links and invented release dates.
+                </p>
+
+                <div className="border-t border-giri-border pt-5">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-giri-text">
+                    Active Release Blockers
+                  </h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {RELEASE_STATUS.blockers.map((blocker) => (
+                      <li key={blocker} className="flex items-start gap-2.5 text-sm text-giri-secondary">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-giri-accentText" />
+                        <span>{blocker}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            ))}
-          </div>
+
+              <div className="lg:col-span-5 giri-panel p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div>
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-giri-accentText">
+                    Target Build Metadata
+                  </h3>
+                  <dl className="mt-5 divide-y divide-giri-border text-sm">
+                    <div className="flex justify-between py-3">
+                      <dt className="text-giri-muted">Milestone</dt>
+                      <dd className="font-medium text-giri-text">{RELEASE_STATUS.version}</dd>
+                    </div>
+                    <div className="flex justify-between py-3">
+                      <dt className="text-giri-muted">Base System</dt>
+                      <dd className="font-medium text-giri-text">{RELEASE_STATUS.baseSystem}</dd>
+                    </div>
+                    <div className="flex justify-between py-3">
+                      <dt className="text-giri-muted">Kernel</dt>
+                      <dd className="font-medium text-giri-text">{RELEASE_STATUS.kernel}</dd>
+                    </div>
+                    <div className="flex justify-between py-3">
+                      <dt className="text-giri-muted">Architecture</dt>
+                      <dd className="font-mono text-xs text-giri-accentText">{RELEASE_STATUS.architecture}</dd>
+                    </div>
+                    <div className="flex justify-between py-3">
+                      <dt className="text-giri-muted">License</dt>
+                      <dd className="font-mono text-xs text-giri-text">{RELEASE_STATUS.license}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="flex flex-col gap-3">
+                  <a
+                    href="/roadmap"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/roadmap');
+                    }}
+                    className="giri-btn-secondary w-full justify-center"
+                  >
+                    <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                    <span>Track Stabilization Milestones</span>
+                  </a>
+                  <a
+                    href={RELEASE_STATUS.releasesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="giri-btn-ghost w-full justify-center"
+                  >
+                    <span>Check GitHub Releases Feed</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </RevealSection>
+
+          <RevealSection delay={0.08}>
+            <div className="giri-panel p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-bold text-giri-text">
+                Target Hardware &amp; Virtual Machine Specifications
+              </h2>
+              <p className="mt-2 text-sm text-giri-muted">
+                Verified baseline resource requirements for testing local Debian live-build outputs inside QEMU, KVM, or VirtualBox.
+              </p>
+
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-giri-border font-mono text-xs uppercase tracking-wider text-giri-muted">
+                      <th className="py-3 pr-4">Subsystem</th>
+                      <th className="py-3 px-4">Minimum</th>
+                      <th className="py-3 pl-4">Recommended</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-giri-border">
+                    {SYSTEM_REQUIREMENTS.map((req) => (
+                      <tr key={req.label}>
+                        <td className="py-3.5 pr-4 font-medium text-giri-text">{req.label}</td>
+                        <td className="py-3.5 px-4 text-giri-muted">{req.minimum}</td>
+                        <td className="py-3.5 pl-4 text-giri-secondary">{req.recommended}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </RevealSection>
+
+          <RevealSection delay={0.12}>
+            <div className="space-y-5">
+              <div className="flex items-center gap-2.5">
+                <Terminal className="h-5 w-5 text-giri-accentText" aria-hidden="true" />
+                <h2 className="font-display text-2xl font-bold text-giri-text">
+                  Inspect &amp; Build Locally on Debian 12
+                </h2>
+              </div>
+              <p className="max-w-2xl text-sm text-giri-secondary">
+                Developers who want to audit or test Giri OS ahead of the Genesis 0.1 public release can clone the active repository and build locally on Debian 12 Bookworm (amd64).
+              </p>
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <CodeBlock title="Clone Stabilization Branch" code={DEV_GUIDES[0].code} />
+                <CodeBlock title="Local Debian live-build & QEMU" code={DEV_GUIDES[2].code} />
+              </div>
+            </div>
+          </RevealSection>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

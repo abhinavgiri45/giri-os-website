@@ -1,260 +1,376 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Sun, Moon, Download, ChevronRight, ChevronDown } from 'lucide-react';
-import { GithubIcon } from './GithubIcon';
-import { MAIN_NAV_ITEMS } from '../data/navigation';
-import { useTheme } from '../hooks/useTheme';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { HEADER_CTA, PRIMARY_NAV_ITEMS } from '../data/navigation';
+import { ThemeSwitcher } from './ThemeSwitcher';
+import { GIRI_EASE, GIRI_SPRING, ScrollProgressBar } from './motion/MotionPrimitives';
 
 interface NavbarProps {
   currentPath: string;
-  navigate: (path: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const { theme, toggleTheme } = useTheme();
+const CHAPTERS = [
+  { id: 'bento-highlights', label: 'Highlights' },
+  { id: 'desktop', label: '1 · Giri Space Shell' },
+  { id: 'showcase', label: '2 · Surface Showcase' },
+  { id: 'applications', label: '3 · Application Ecosystem' },
+  { id: 'development', label: '4 · Roadmap & Compare' },
+  { id: 'architecture', label: '5 · Specs & FAQ' },
+];
 
-  // Primary top links
-  const primaryNav = MAIN_NAV_ITEMS.slice(0, 6); // Overview, Features, Editions, Gallery, Downloads, Docs
-  const secondaryNav = MAIN_NAV_ITEMS.slice(6);  // Developers, Roadmap, Status, Changelog, Security, About
+export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [chapterMenuOpen, setChapterMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<string>('home');
+  const [activeChapterLabel, setActiveChapterLabel] = useState<string>('Highlights');
+  const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const chapterDropdownRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
 
-  const isSecondaryActive = secondaryNav.some(item => currentPath === item.href);
+  const basePath = currentPath.split('#')[0] || '/';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 32);
 
-  // Close dropdown on outside click or Escape
-  useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setMoreDropdownOpen(false);
+      if (basePath === '/') {
+        const navIds = ['home', 'features', 'desktop', 'applications', 'development', 'about'];
+        const scrollMid = window.scrollY + 180;
+        let currentNav = 'home';
+        for (const id of navIds) {
+          const targetId = id === 'features' ? 'bento-highlights' : id;
+          const el = document.getElementById(targetId);
+          if (el && el.offsetTop <= scrollMid) currentNav = id;
+        }
+        setActiveSectionId(currentNav);
+
+        let matchedChapter = CHAPTERS[0].label;
+        for (const ch of CHAPTERS) {
+          const el = document.getElementById(ch.id);
+          if (el && el.offsetTop <= scrollMid) matchedChapter = ch.label;
+        }
+        setActiveChapterLabel(matchedChapter);
       }
     };
-    const handleKeyDown = (e: KeyboardEvent) => {
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [basePath]);
+
+  useEffect(() => {
+    if (!chapterMenuOpen) return;
+    const onClickOutside = (e: MouseEvent) => {
+      if (chapterDropdownRef.current && !chapterDropdownRef.current.contains(e.target as Node)) {
+        setChapterMenuOpen(false);
+      }
+    };
+    window.addEventListener('mousedown', onClickOutside);
+    return () => window.removeEventListener('mousedown', onClickOutside);
+  }, [chapterMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setMoreDropdownOpen(false);
-        setMobileMenuOpen(false);
+        setMobileOpen(false);
+        toggleBtnRef.current?.focus();
       }
     };
-    document.addEventListener('mousedown', handleOutsideClick);
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, []);
+  }, [mobileOpen]);
 
-  const handleNavClick = (href: string) => {
-    navigate(href);
-    setMobileMenuOpen(false);
-    setMoreDropdownOpen(false);
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setChapterMenuOpen(false);
+    onNavigate(href);
+  };
+
+  const isActive = (href: string, sectionId?: string) => {
+    if (basePath !== '/') return basePath === href;
+    if (href === '/') return activeSectionId === 'home';
+    return sectionId === activeSectionId;
   };
 
   return (
-    <header
-      role="banner"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-giri-surface/90 backdrop-blur-xl border-b border-giri-border py-3 shadow-sm dark:shadow-xl'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo & Wordmark */}
-          <button
-            onClick={() => handleNavClick('/')}
-            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-giri-blue/60 rounded-md p-1"
-            aria-label="Giri OS Home — Return to overview"
-          >
-            <div className="w-9 h-9 rounded-md overflow-hidden flex items-center justify-center p-0.5 group-hover:scale-105 transition-transform duration-200">
+    <div className="sticky top-0 z-40 w-full">
+      {/* Global Product Bar (64px) */}
+      <motion.header
+        initial={reduceMotion ? false : { y: -14, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: GIRI_EASE }}
+        className="w-full border-b border-giri-border bg-giri-bg/95 backdrop-blur-xl theme-transition"
+      >
+        <div className="giri-container">
+          <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
+            <a
+              href="/"
+              onClick={(e) => handleNavClick(e, '/')}
+              aria-label="Giri OS Home"
+              className="group flex shrink-0 items-center gap-2.5 rounded-md py-1 pr-2"
+            >
               <img
                 src="/logo/giri-os-icon.png"
-                alt="Giri OS Official Emblem"
-                width={36}
-                height={36}
-                decoding="async"
-                className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(37,99,235,0.25)]"
+                alt=""
+                width={30}
+                height={30}
+                className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
               />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="font-extrabold text-base tracking-wider text-giri-text group-hover:text-giri-blue transition-colors">
-                GIRI <span className="text-giri-violet">OS</span>
+              <span className="font-display text-lg font-bold tracking-tight text-giri-text">
+                Giri <span className="text-giri-accentText">OS</span>
               </span>
-              <span className="text-[9px]  tracking-widest text-giri-muted -mt-1 font-semibold hidden sm:inline-block">
-                Genesis 0.1
-              </span>
-            </div>
-          </button>
-
-          {/* Desktop Navigation Links */}
-          <nav
-            role="navigation"
-            aria-label="Main Navigation"
-            className="hidden lg:flex items-center gap-1 bg-giri-surface/80 border border-giri-border px-3 py-1.5 rounded-full backdrop-blur-md shadow-sm"
-          >
-            {primaryNav.map((item) => {
-              const isActive = currentPath === item.href;
-              return (
-                <button
-                  key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 ${
-                    isActive
-                      ? 'bg-giri-blue/15 text-giri-blue dark:text-cyan-300 shadow-sm border border-giri-blue/30'
-                      : 'text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/5'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-
-            {/* "More" Dropdown Menu */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
-                aria-expanded={moreDropdownOpen}
-                aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 ${
-                  isSecondaryActive || moreDropdownOpen
-                    ? 'bg-giri-blue/15 text-giri-blue dark:text-cyan-300 border border-giri-blue/30'
-                    : 'text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/5'
-                }`}
-              >
-                <span>More</span>
-                <ChevronDown className={`w-3 h-3 transition-transform ${moreDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {moreDropdownOpen && (
-                <div
-                  role="menu"
-                  className="absolute right-0 mt-2 w-48 rounded-md bg-giri-surface border border-giri-border p-2 shadow-2xl backdrop-blur-2xl animate-fade-in z-50 flex flex-col gap-1"
-                >
-                  {secondaryNav.map((item) => {
-                    const isActive = currentPath === item.href;
-                    return (
-                      <button
-                        key={item.href}
-                        role="menuitem"
-                        onClick={() => handleNavClick(item.href)}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`text-left px-3 py-2 rounded-md text-xs font-medium transition-colors ${
-                          isActive
-                            ? 'bg-giri-blue/15 text-giri-blue dark:text-cyan-300 border border-giri-blue/30'
-                            : 'text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/5'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </nav>
-
-          {/* Right Action Cluster */}
-          <div className="flex items-center gap-2.5">
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className="p-2 rounded-full text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-giri-blue/50"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-giri-blue" />}
-            </button>
-
-            {/* GitHub Repo Link */}
-            <a
-              href="https://github.com/abhinavgiri45/giri-os"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Giri OS GitHub Repository (opens in new tab)"
-              className="p-2 rounded-full text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/10 transition-colors hidden sm:flex focus:outline-none focus:ring-2 focus:ring-giri-blue/50"
-            >
-              <GithubIcon className="w-4 h-4" />
             </a>
 
-            {/* Download CTA Button */}
-            <button
-              onClick={() => handleNavClick('/downloads')}
-              className="aureon-button text-xs py-2 px-4 hidden sm:inline-flex"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download</span>
-            </button>
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const active = isActive(item.href, item.sectionId);
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href === '/#features' ? '/#bento-highlights' : item.href)}
+                    className={`relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                      active ? 'text-giri-text' : 'text-giri-secondary hover:text-giri-text'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        transition={GIRI_SPRING}
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 rounded-md bg-giri-surfaceSubtle"
+                      />
+                    )}
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+            </nav>
 
-            {/* Mobile Hamburger Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-              className="p-2 rounded-md text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/10 lg:hidden focus:outline-none focus:ring-2 focus:ring-giri-blue/50"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+              <ThemeSwitcher layoutGroupId="header-theme-pill" />
+
+              <a
+                href={HEADER_CTA.href}
+                onClick={(e) => handleNavClick(e, HEADER_CTA.href)}
+                className="group hidden md:inline-flex giri-btn-primary !min-h-[38px] !px-4 !py-1.5 !text-xs sm:!text-sm"
+              >
+                <span>{HEADER_CTA.label}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <button
+                ref={toggleBtnRef}
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-drawer"
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-giri-border bg-giri-surface text-giri-text transition-colors hover:border-giri-borderStrong lg:hidden"
+              >
+                {mobileOpen ? (
+                  <X className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </motion.header>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
+      {/* Insta360-Inspired Sticky Product Sub-Header on `/` */}
+      {basePath === '/' && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation Drawer"
-          className="lg:hidden bg-giri-surface/98 backdrop-blur-2xl border-b border-giri-border px-4 pt-3 pb-6 animate-fade-in shadow-2xl max-h-[85vh] overflow-y-auto"
+          className={`relative border-b border-giri-border backdrop-blur-xl transition-colors duration-200 ${
+            scrolled ? 'bg-giri-glass' : 'bg-giri-bg/60'
+          }`}
         >
-          <nav className="flex flex-col gap-1">
-            {MAIN_NAV_ITEMS.map((item) => {
-              const isActive = currentPath === item.href;
-              return (
-                <button
-                  key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between px-4 py-2.5 rounded-md text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-giri-blue/15 text-giri-blue dark:text-cyan-300 border border-giri-blue/30'
-                      : 'text-giri-muted hover:text-giri-text hover:bg-black/5 dark:hover:bg-white/5'
+          <div className="giri-container">
+            <div className="flex h-12 sm:h-[52px] items-center justify-between gap-3">
+              {/* Left Product Title (revealed crisply on scroll) */}
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`font-display text-sm sm:text-base font-semibold tracking-tight text-giri-text transition-opacity duration-200 ${
+                    scrolled ? 'opacity-100' : 'opacity-70'
                   }`}
                 >
-                  <span>{item.label}</span>
-                  <ChevronRight className="w-4 h-4 text-giri-muted/50" />
-                </button>
-              );
-            })}
-          </nav>
+                  Giri OS
+                </span>
+                <span className="hidden sm:inline font-mono text-[11px] text-giri-muted">
+                  · 0.1 Genesis
+                </span>
+              </div>
 
-          <div className="mt-4 pt-4 border-t border-giri-border flex items-center justify-between gap-3">
-            <a
-              href="https://github.com/abhinavgiri45/giri-os"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-xs text-giri-muted hover:text-giri-text px-3 py-2 rounded-md hover:bg-black/5 dark:hover:bg-white/5"
-            >
-              <GithubIcon className="w-4 h-4" />
-              <span>GitHub (abhinavgiri45/giri-os)</span>
-            </a>
-            <button
-              onClick={() => handleNavClick('/downloads')}
-              className="aureon-button text-xs py-2 px-4"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download</span>
-            </button>
+              {/* Center Chapter Progress Dropdown */}
+              <div ref={chapterDropdownRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setChapterMenuOpen((p) => !p)}
+                  aria-expanded={chapterMenuOpen}
+                  aria-label="Jump to section chapter"
+                  className="inline-flex min-h-[34px] items-center gap-2 rounded-md border border-giri-border bg-giri-surfaceSubtle px-3 py-1 text-xs font-medium text-giri-text transition-colors hover:border-giri-borderStrong"
+                >
+                  <span className="max-w-[140px] sm:max-w-none truncate">{activeChapterLabel}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 text-giri-muted transition-transform duration-200 ${
+                      chapterMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {chapterMenuOpen && (
+                    <motion.div
+                      initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, y: 4, scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: GIRI_EASE }}
+                      className="absolute left-1/2 top-full mt-2 w-60 -translate-x-1/2 rounded-xl border border-giri-borderStrong bg-giri-surface p-1.5 shadow-xl"
+                    >
+                      {CHAPTERS.map((ch) => (
+                        <a
+                          key={ch.id}
+                          href={`/#${ch.id}`}
+                          onClick={(e) => handleNavClick(e, `/#${ch.id}`)}
+                          className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                            activeChapterLabel === ch.label
+                              ? 'bg-giri-surfaceSubtle text-giri-accentText'
+                              : 'text-giri-secondary hover:bg-giri-surfaceSubtle hover:text-giri-text'
+                          }`}
+                        >
+                          {ch.label}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Right Quick Sub-Links + Compact Action */}
+              <div className="flex items-center gap-4">
+                <nav aria-label="Product section shortcuts" className="hidden md:flex items-center gap-4 text-xs font-medium text-giri-secondary">
+                  <a
+                    href="/gallery"
+                    onClick={(e) => handleNavClick(e, '/gallery')}
+                    className="transition-colors hover:text-giri-text"
+                  >
+                    Gallery
+                  </a>
+                  <a
+                    href="/#development"
+                    onClick={(e) => handleNavClick(e, '/#development')}
+                    className="transition-colors hover:text-giri-text"
+                  >
+                    Comparison
+                  </a>
+                  <a
+                    href="/#architecture"
+                    onClick={(e) => handleNavClick(e, '/#architecture')}
+                    className="transition-colors hover:text-giri-text"
+                  >
+                    Specs
+                  </a>
+                </nav>
+
+                <a
+                  href="/downloads"
+                  onClick={(e) => handleNavClick(e, '/downloads')}
+                  className="inline-flex h-8 items-center justify-center rounded bg-giri-accent px-3 text-xs font-semibold text-white transition-colors hover:bg-giri-accentHover"
+                >
+                  Release Status
+                </a>
+              </div>
+            </div>
           </div>
+          <ScrollProgressBar />
         </div>
       )}
-    </header>
+
+      {/* Animated Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-nav-drawer"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.26, ease: GIRI_EASE }}
+            className="overflow-hidden border-t border-giri-border bg-giri-bg/98 backdrop-blur-2xl lg:hidden"
+          >
+            <nav
+              aria-label="Mobile navigation"
+              className="giri-container flex flex-col gap-1 py-5 pb-7"
+            >
+              {PRIMARY_NAV_ITEMS.map((item, idx) => {
+                const active = isActive(item.href, item.sectionId);
+                return (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.24, delay: idx * 0.03, ease: GIRI_EASE }}
+                    onClick={(e) => handleNavClick(e, item.href === '/#features' ? '/#bento-highlights' : item.href)}
+                    className={`flex min-h-[44px] items-center justify-between rounded-md px-4 py-2.5 text-base font-medium transition-colors ${
+                      active
+                        ? 'bg-giri-surfaceSubtle text-giri-accentText'
+                        : 'text-giri-secondary hover:bg-giri-surfaceSubtle hover:text-giri-text'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="h-4 w-4 opacity-50" aria-hidden="true" />
+                  </motion.a>
+                );
+              })}
+
+              <div className="mt-3 rounded-xl border border-giri-border bg-giri-surface p-3 space-y-2">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-giri-muted">
+                  Appearance
+                </p>
+                <ThemeSwitcher
+                  layoutGroupId="drawer-theme-pill"
+                  showLabels
+                  className="w-full"
+                />
+              </div>
+
+              <div className="mt-4 border-t border-giri-border pt-4 flex flex-col gap-3">
+                <a
+                  href={HEADER_CTA.href}
+                  onClick={(e) => handleNavClick(e, HEADER_CTA.href)}
+                  className="giri-btn-primary w-full justify-center"
+                >
+                  <span>{HEADER_CTA.label}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/abhinavgiri45/giri-os"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="giri-btn-secondary w-full justify-center text-sm"
+                >
+                  Inspect OS Source on GitHub
+                </a>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };

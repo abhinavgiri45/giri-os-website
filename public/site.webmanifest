@@ -1,11 +1,11 @@
 {
-  "name": "Giri OS",
+  "name": "Giri OS — A new way to experience computing",
   "short_name": "Giri OS",
-  "description": "Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.",
+  "description": "Independently engineered, Debian 12-based Linux desktop operating system featuring Giri Space and Giri GlassKit.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#2563EB",
+  "background_color": "#090D14",
+  "theme_color": "#090D14",
   "icons": [
     {
       "src": "/icons/giri-os-icon-192.png",

@@ -1,121 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="_lLievJcEbmPVkhPiFSh7mwNhchnWbQipRAiEbhCGSQ" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Giri OS — Official Website</title>
-    <meta name="title" content="Giri OS — Official Website" />
-    <meta name="description" content="Official website of Giri OS — an independent Linux-based operating system powered by Debian 12, Giri Space shell, and Linux 6.1 LTS. Fast, minimal, zero telemetry." />
-    <meta name="keywords" content="Giri OS, Giri Operating System, Giri OS Linux, Giri OS official website, Giri Space, Debian Linux, lightweight OS, open-source operating system" />
-    <meta name="author" content="Giri OS Open Source Project" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#FFFFFF" />
-    <link rel="canonical" href="https://girios.org/" />
+    <meta name="theme-color" content="#F7F8FA" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('giri-theme') || 'system';
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = pref === 'dark' || (pref === 'system' && sysDark) ? 'dark' : 'light';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(resolved);
+          root.setAttribute('data-theme', resolved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'dark' ? '#000000' : '#FFFFFF');
+        } catch (e) {}
+      })();
+    </script>
+    <title>Giri OS — A New Way to Experience Computing</title>
+    <meta name="description" content="Giri OS is an independently engineered, Debian 12-based Linux desktop operating system featuring the Giri Space desktop environment, Giri GlassKit, and an open application ecosystem." />
+    <meta name="keywords" content="Giri OS, Linux desktop operating system, Debian 12 Bookworm, Giri Space, Giri GlassKit, open source OS, Abhinav Giri" />
+    <meta name="author" content="Abhinav Giri" />
+    <meta name="robots" content="index, follow" />
+    <meta name="google-site-verification" content="587a24f4e734e5a1" />
+    <link rel="canonical" href="https://giri-os.pages.dev/" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://girios.org/" />
+    <!-- Open Graph / Social Preview -->
     <meta property="og:site_name" content="Giri OS" />
-    <meta property="og:title" content="Giri OS — Official Website" />
-    <meta property="og:description" content="Official website of Giri OS — an independent Linux-based operating system powered by Debian 12, Giri Space shell, and Linux 6.1 LTS. Fast, minimal, zero telemetry." />
-    <meta property="og:image" content="https://girios.org/logo/giri-os-logo.svg" />
+    <meta property="og:title" content="Giri OS — A New Way to Experience Computing" />
+    <meta property="og:description" content="Independently engineered, Debian 12-based Linux desktop OS featuring Giri Space, Giri GlassKit, and honest open-source system architecture." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://giri-os.pages.dev/" />
+    <meta property="og:image" content="https://giri-os.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Giri OS desktop operating system showcasing Giri Space on Debian 12 Bookworm" />
+    <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://girios.org/" />
-    <meta name="twitter:title" content="Giri OS — Official Website" />
-    <meta name="twitter:description" content="Official website of Giri OS — an independent Linux-based operating system powered by Debian 12, Giri Space shell, and Linux 6.1 LTS. Fast, minimal, zero telemetry." />
-    <meta name="twitter:image" content="https://girios.org/logo/giri-os-logo.svg" />
+    <meta name="twitter:title" content="Giri OS — A New Way to Experience Computing" />
+    <meta name="twitter:description" content="Independently engineered, Debian 12-based Linux desktop OS featuring Giri Space and Giri GlassKit." />
+    <meta name="twitter:image" content="https://giri-os.pages.dev/og-image.png" />
 
-    <!-- Favicon & Multi-resolution Device Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2.1" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/giri-os-icon-32.png?v=2.1" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/giri-os-icon-16.png?v=2.1" />
-    <link rel="icon" href="/favicon.ico?v=2.1" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2.1" />
+    <!-- Official Giri OS Icons & Web App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/giri-os-icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Google Fonts: Inter & Space Grotesk & JetBrains Mono -->
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <!-- Structured Data (JSON-LD) -->
-    <script id="schema-structured-data" type="application/ld+json">
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
-            "@id": "https://girios.org/#organization",
-            "name": "Giri OS Project",
-            "url": "https://girios.org",
-            "logo": "https://girios.org/logo/giri-os-logo.svg",
+            "@type": "Person",
+            "@id": "https://giri-os.pages.dev/#abhinav-giri",
+            "name": "Abhinav Giri",
+            "jobTitle": "Founder & Lead Architect",
+            "url": "https://giri-os.pages.dev/about",
             "sameAs": [
-              "https://github.com/abhinavgiri45/giri-os",
-              "https://github.com/abhinavgiri45/giri-os-website"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://girios.org/#website",
-            "url": "https://girios.org",
-            "name": "Giri OS Official Website",
-            "description": "Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.",
-            "publisher": { "@id": "https://girios.org/#organization" },
-            "inLanguage": "en-US"
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://girios.org/#software",
-            "name": "Giri OS",
-            "operatingSystem": "Linux",
-            "applicationCategory": "OperatingSystem",
-            "softwareVersion": "0.1 Genesis",
-            "description": "An independent Linux-based operating system built upon Debian 12 Bookworm, Linux 6.1 LTS, and the Giri Space desktop shell.",
-            "url": "https://girios.org",
-            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-            "publisher": { "@id": "https://girios.org/#organization" },
-            "offers": {
-              "@type": "Offer",
-              "price": "0.00",
-              "priceCurrency": "USD"
+              "https://github.com/abhinavgiri45"
+            ],
+            "worksFor": {
+              "@id": "https://giri-os.pages.dev/#organization"
             }
           },
           {
+            "@type": "Organization",
+            "@id": "https://giri-os.pages.dev/#organization",
+            "name": "Giri OS",
+            "url": "https://giri-os.pages.dev/",
+            "logo": "https://giri-os.pages.dev/logo/giri-os-icon.png",
+            "founder": {
+              "@id": "https://giri-os.pages.dev/#abhinav-giri"
+            },
+            "sameAs": [
+              "https://github.com/abhinavgiri45/giri-os",
+              "https://github.com/abhinavgiri45/giri-os-website"
+            ],
+            "description": "Independent open-source engineering project building Giri OS, a Debian 12-based Linux desktop operating system featuring the Giri Space desktop environment."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://giri-os.pages.dev/#website",
+            "url": "https://giri-os.pages.dev/",
+            "name": "Giri OS",
+            "description": "Official website for Giri OS — A new way to experience computing.",
+            "publisher": {
+              "@id": "https://giri-os.pages.dev/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://giri-os.pages.dev/#software",
+            "name": "Giri OS",
+            "operatingSystem": "Debian 12 Bookworm (Linux 6.1 LTS, x86_64)",
+            "applicationCategory": "OperatingSystem",
+            "softwareVersion": "0.1 Genesis (Active Stabilization)",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "author": {
+              "@id": "https://giri-os.pages.dev/#abhinav-giri"
+            },
+            "url": "https://giri-os.pages.dev/",
+            "downloadUrl": "https://giri-os.pages.dev/downloads",
+            "screenshot": "https://giri-os.pages.dev/screenshots/os/giri-space-desktop.webp",
+            "description": "Giri OS is an independently engineered, Debian-based Linux desktop operating system with the Giri Space desktop environment and an open application ecosystem."
+          },
+          {
             "@type": "WebPage",
-            "@id": "https://girios.org/#webpage",
-            "url": "https://girios.org/",
-            "name": "Giri OS — Official Website | Independent Linux Operating System",
-            "description": "Official website of Giri OS — an independent Linux-based operating system powered by Debian 12, Giri Space shell, and Linux 6.1 LTS.",
-            "isPartOf": { "@id": "https://girios.org/#website" },
-            "about": { "@id": "https://girios.org/#software" }
+            "@id": "https://giri-os.pages.dev/#webpage",
+            "url": "https://giri-os.pages.dev/",
+            "name": "Giri OS — A New Way to Experience Computing",
+            "isPartOf": {
+              "@id": "https://giri-os.pages.dev/#website"
+            },
+            "about": {
+              "@id": "https://giri-os.pages.dev/#software"
+            },
+            "description": "Official product and developer portal for Giri OS, built on Debian 12 Bookworm."
           }
         ]
       }
     </script>
-
-    <!-- Theme Initialization Script to avoid FOUC: Light Mode Default -->
-    <script>
-      (function() {
-        try {
-          const stored = localStorage.getItem('giri-theme');
-          if (stored === 'dark') {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-          } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-          }
-        } catch (e) {}
-      })();
-    </script>
   </head>
-  <body class="bg-giri-navy text-giri-text antialiased selection:bg-giri-blue/20 selection:text-giri-blue min-h-screen">
-    <div id="root"></div>
+  <body class="bg-giri-bg text-giri-text antialiased">
+    <div id="root"><!-- GIRI_SSR_FALLBACK_START -->
+      <div style="max-width:920px;margin:0 auto;padding:64px 24px;font-family:Inter,system-ui,sans-serif;">
+        <p style="font-family:monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 12px;">Debian 12 Bookworm · x86_64 · Open Source (GPL-3.0)</p>
+        <h1 style="font-size:40px;line-height:1.1;margin:0 0 16px;">Giri OS — A new way to experience computing.</h1>
+        <p style="font-size:18px;line-height:1.6;margin:0 0 24px;">An independently engineered, Debian-based Linux desktop operating system featuring the Giri Space desktop environment, Giri GlassKit, and transparent open-source development.</p>
+        <p style="font-size:14px;">Public ISO Status: 0.1 Genesis is currently in active stabilization. Source code is publicly inspectable on <a href="https://github.com/abhinavgiri45/giri-os">github.com/abhinavgiri45/giri-os</a>.</p>
+      </div>
+    <!-- GIRI_SSR_FALLBACK_END --></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
