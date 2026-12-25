@@ -59,10 +59,10 @@ export const DesktopExperienceSection: React.FC<DesktopExperienceSectionProps> =
             <ClipRevealFrame className="mx-auto max-w-[1120px]">
               <div className="overflow-hidden rounded-2xl border border-giri-borderStrong bg-black shadow-2xl">
                 <img
-                  src="/screenshots/os/giri-space-overview.webp"
-                  alt="Giri Space shell complete view with top menu panel and floating dock"
-                  width={1366}
-                  height={768}
+                  src="/images/evidence/giri-space-live-uefi.png"
+                  alt="Giri Space desktop captured in a VirtualBox UEFI live session"
+                  width={1280}
+                  height={800}
                   loading="lazy"
                   className="block h-auto w-full object-cover"
                 />
@@ -72,9 +72,9 @@ export const DesktopExperienceSection: React.FC<DesktopExperienceSectionProps> =
 
           <RevealSection className="mx-auto max-w-3xl text-center space-y-10">
             <p className="giri-lead">
-              A desktop operating system should never compete for your attention. Giri Space
-              combines deterministic Openbox window management and Picom compositing with
-              quiet, high-contrast status panels and zero background telemetry.
+              Giri Space combines a Python desktop shell with X11, Openbox window management
+              and Picom compositing. This capture verifies a live VirtualBox session; broader
+              hardware behavior and session security still need validation.
             </p>
 
             {/* 3-Column Stat Row */}
@@ -94,14 +94,14 @@ export const DesktopExperienceSection: React.FC<DesktopExperienceSectionProps> =
         {/* 2. Alternating Horizontal Split 1 (Text Left / Visual Right — preset-h-section) */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <RevealSection className="lg:col-span-5 space-y-5">
-            <span className="giri-eyebrow">Giri GlassKit · Visual Language</span>
+            <span className="giri-eyebrow">GiriGlassKit · Visual Language</span>
             <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-giri-text">
               Hardware-aware depth in both Dark &amp; Light backdrops.
             </h3>
             <p className="giri-lead">
-              Designed in C++20 &amp; Qt 6 under Phase 2 (GiriGlassKit), adaptive tiers — Full,
-              Restrained, and SolidFallback — adjust translucency cleanly across GPUs while
-              preserving strict surface readability.
+              GiriGlassKit is a separate C++/Qt component project. Its source includes GLX blur
+              and an XRender solid fallback; rendering and compositor behavior remain driver
+              dependent and are not validated across GPUs.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -181,10 +181,10 @@ export const DesktopExperienceSection: React.FC<DesktopExperienceSectionProps> =
           <ClipRevealFrame className="lg:col-span-7 order-2 lg:order-1">
             <div className="overflow-hidden rounded-2xl border border-giri-borderStrong bg-black shadow-xl">
               <img
-                src="/screenshots/os/giri-desktop-windows.webp"
-                alt="Giri OS terminal readout giri-info running alongside Giri Files manager window"
-                width={1024}
-                height={640}
+                src="/images/evidence/giri-files-live-bios.png"
+                alt="Giri Files open in the Giri OS BIOS VirtualBox live session"
+                width={1280}
+                height={800}
                 loading="lazy"
                 className="block h-auto w-full object-cover"
               />
@@ -194,12 +194,12 @@ export const DesktopExperienceSection: React.FC<DesktopExperienceSectionProps> =
           <RevealSection className="lg:col-span-5 order-1 lg:order-2 space-y-5">
             <span className="giri-eyebrow">Window &amp; File Ergonomics</span>
             <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-giri-text">
-              Modular X11 utilities. Predictable behavior.
+              Giri Files opened in the live VM.
             </h3>
             <p className="giri-lead">
-              From Giri Files with XDG Trash compliance to fast terminal integration,
-              system tools stay lean and modular during 0.1 Genesis while native C17
-              interfaces prepare behind them.
+              The captured file manager has mount-list clutter and a window sizing defect noted
+              in the evidence report. Giri Terminal and Control Center do not have a verified
+              application capture in the current VM evidence set.
             </p>
             <div className="pt-1">
               <a

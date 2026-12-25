@@ -32,7 +32,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
       <PageHeader
         eyebrow="Visual Archive"
         title="Screenshots & Official Wallpapers"
-        description="Authentic UI screenshots captured from real Giri OS testing sessions alongside official Midnight & Horizon desktop wallpapers."
+        description="Genuine VM captures, a clearly identified native component test, boot artwork and official wallpapers. Captions state the capture context and validation limits."
         badgeText={`${GALLERY_ITEMS.length} Curated Assets`}
         badgeTone="cyan"
         onNavigate={onNavigate}
@@ -83,7 +83,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                       alt={item.title}
                       loading="lazy"
                       className={`h-full w-full transition-transform duration-500 ease-editorial group-hover:scale-[1.03] ${
-                        item.id === 'boot-plymouth' ? 'object-contain p-8' : 'object-cover'
+                        item.category === 'Wallpapers' ? 'object-cover' : 'object-contain p-3'
                       }`}
                     />
                     <button

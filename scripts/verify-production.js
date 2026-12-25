@@ -15,7 +15,14 @@ assert(fs.existsSync(distDir), 'dist directory exists');
 assert(fs.existsSync(path.join(distDir, 'index.html')), 'dist/index.html exists');
 assert(fs.existsSync(path.join(distDir, '_headers')), 'dist/_headers copied for Cloudflare Pages');
 assert(fs.existsSync(path.join(distDir, '_redirects')), 'dist/_redirects copied for Cloudflare Pages');
-assert(fs.existsSync(path.join(distDir, 'og-image.png')), 'dist/og-image.png exists');
+for (const asset of [
+  'images/evidence/giri-space-live-uefi.png',
+  'images/evidence/giri-files-live-bios.png',
+  'images/evidence/calamares-live-bios-welcome.png',
+  'images/evidence/giri-glasskit-xvfb-validation.png',
+]) {
+  assert(fs.existsSync(path.join(distDir, asset)), `Missing evidence asset in dist: ${asset}`);
+}
 
 const preRenderedPaths = [
   'features',
@@ -33,6 +40,10 @@ const preRenderedPaths = [
   'status',
   'security',
   'about',
+  'desktop',
+  'technology',
+  'installation',
+  'faq',
 ];
 
 for (const route of preRenderedPaths) {

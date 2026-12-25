@@ -3,7 +3,7 @@ import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ECOSYSTEM_PRODUCTS } from '../../data/ecosystems';
 import { StatusBadge } from '../StatusBadge';
-import { ClipRevealFrame, GIRI_EASE, RevealSection } from '../motion/MotionPrimitives';
+import { GIRI_EASE, RevealSection } from '../motion/MotionPrimitives';
 
 interface ApplicationsSectionProps {
   onNavigate: (path: string) => void;
@@ -23,24 +23,17 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({ onNavi
         {/* Insta360 X6 sec-connect pattern: Left Framed Media + Right Title & 3-Row Exclusive Accordion */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
-            <ClipRevealFrame>
-              <div className="overflow-hidden rounded-2xl border border-giri-borderStrong bg-black shadow-2xl">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.img
-                    key={active.id}
-                    src={active.screenshot}
-                    alt={active.screenshotAlt}
-                    width={1100}
-                    height={740}
-                    initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, scale: 0.985 }}
-                    transition={{ duration: 0.3, ease: GIRI_EASE }}
-                    className="block h-auto w-full object-cover"
-                  />
-                </AnimatePresence>
+            <RevealSection className="flex min-h-[340px] flex-col justify-between rounded-2xl border border-giri-border bg-giri-surface p-7 sm:p-9">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-giri-accentText">Application implementation status</p>
+                <h3 className="mt-4 font-display text-3xl font-semibold text-giri-text">{active.name}</h3>
+                <p className="mt-3 text-giri-secondary">{active.description}</p>
               </div>
-            </ClipRevealFrame>
+              <div className="mt-8 border-t border-giri-border pt-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-giri-muted">Validation boundary</p>
+                <p className="mt-2 text-sm leading-relaxed text-giri-secondary">{active.boundaries[0]}</p>
+              </div>
+            </RevealSection>
           </div>
 
           <RevealSection className="lg:col-span-6 space-y-6">

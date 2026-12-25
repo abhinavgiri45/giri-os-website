@@ -13,15 +13,6 @@ const FeaturesPage = lazy(() =>
 const ApplicationEcosystemPage = lazy(() =>
   import('./pages/ApplicationEcosystemPage').then((m) => ({ default: m.ApplicationEcosystemPage }))
 );
-const GiriBridgePage = lazy(() =>
-  import('./pages/products/GiriBridgePage').then((m) => ({ default: m.GiriBridgePage }))
-);
-const GiriMobilePage = lazy(() =>
-  import('./pages/products/GiriMobilePage').then((m) => ({ default: m.GiriMobilePage }))
-);
-const GiriStorePage = lazy(() =>
-  import('./pages/products/GiriStorePage').then((m) => ({ default: m.GiriStorePage }))
-);
 const EditionsPage = lazy(() =>
   import('./pages/EditionsPage').then((m) => ({ default: m.EditionsPage }))
 );
@@ -30,9 +21,6 @@ const GalleryPage = lazy(() =>
 );
 const DownloadsPage = lazy(() =>
   import('./pages/DownloadsPage').then((m) => ({ default: m.DownloadsPage }))
-);
-const DocsPage = lazy(() =>
-  import('./pages/DocsPage').then((m) => ({ default: m.DocsPage }))
 );
 const DevelopersPage = lazy(() =>
   import('./pages/DevelopersPage').then((m) => ({ default: m.DevelopersPage }))
@@ -51,6 +39,12 @@ const SecurityPage = lazy(() =>
 );
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ReferencePage = lazy(() =>
+  import('./pages/ReferencePage').then((m) => ({ default: m.ReferencePage }))
+);
+const ProductStatusPage = lazy(() =>
+  import('./pages/products/ProductStatusPage').then((m) => ({ default: m.ProductStatusPage }))
 );
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
@@ -134,35 +128,43 @@ export const App: React.FC = () => {
       case '/':
         return <HomePage onNavigate={navigate} />;
       case '/features':
-        return <FeaturesPage onNavigate={navigate} />;
+        return <FeaturesPage />;
       case '/features/application-ecosystem':
-        return <ApplicationEcosystemPage onNavigate={navigate} />;
+        return <ApplicationEcosystemPage />;
       case '/products/giri-bridge':
-        return <GiriBridgePage onNavigate={navigate} />;
+        return <ProductStatusPage product="bridge" />;
       case '/products/giri-mobile':
-        return <GiriMobilePage onNavigate={navigate} />;
+        return <ProductStatusPage product="mobile" />;
       case '/products/giri-store':
-        return <GiriStorePage onNavigate={navigate} />;
+        return <ProductStatusPage product="store" />;
       case '/editions':
-        return <EditionsPage onNavigate={navigate} />;
+        return <EditionsPage navigate={navigate} />;
       case '/gallery':
         return <GalleryPage onNavigate={navigate} />;
       case '/downloads':
-        return <DownloadsPage onNavigate={navigate} />;
+        return <DownloadsPage navigate={navigate} />;
       case '/docs':
-        return <DocsPage onNavigate={navigate} />;
+        return <ReferencePage topic="technology" />;
       case '/developers':
-        return <DevelopersPage onNavigate={navigate} />;
+        return <DevelopersPage />;
       case '/roadmap':
-        return <RoadmapPage onNavigate={navigate} />;
+        return <RoadmapPage navigate={navigate} />;
       case '/changelog':
-        return <ChangelogPage onNavigate={navigate} />;
+        return <ChangelogPage />;
       case '/status':
-        return <StatusPage onNavigate={navigate} />;
+        return <StatusPage />;
       case '/security':
-        return <SecurityPage onNavigate={navigate} />;
+        return <SecurityPage />;
       case '/about':
-        return <AboutPage onNavigate={navigate} />;
+        return <AboutPage navigate={navigate} />;
+      case '/desktop':
+        return <ReferencePage topic="desktop" />;
+      case '/technology':
+        return <ReferencePage topic="technology" />;
+      case '/installation':
+        return <ReferencePage topic="installation" />;
+      case '/faq':
+        return <ReferencePage topic="faq" />;
       default:
         return <NotFoundPage onNavigate={navigate} />;
     }

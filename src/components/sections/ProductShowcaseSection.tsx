@@ -28,68 +28,42 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     id: 'space-desktop',
     tabLabel: 'Giri Space',
-    title: 'Minimal Desktop & Horizon Calm',
+    title: 'Giri Space live desktop',
     category: 'Desktop Shell',
-    repoSource: 'desktop/giri-space/',
-    image: '/screenshots/os/giri-space-desktop.webp',
-    alt: 'Giri Space desktop showing top panel, centered clock over Horizon wallpaper, and bottom floating dock',
-    caption:
-      'A single top telemetry panel, centered desktop clock over Giri Horizon, and an uncluttered floating dock.',
+    repoSource: 'VirtualBox UEFI live session',
+    image: '/images/evidence/giri-space-live-uefi.png',
+    alt: 'Giri Space desktop captured in a VirtualBox UEFI live session',
+    caption: 'Live desktop capture · VirtualBox UEFI · 25 December 2026 · 1280 × 800.',
   },
   {
-    id: 'quick-settings',
-    tabLabel: 'Quick Settings',
-    title: 'Unified System Control Flyout',
-    category: 'Control Center',
-    repoSource: 'desktop/giri-space/control_center.py',
-    image: '/screenshots/os/giri-quick-settings.webp',
-    alt: 'Giri Quick Settings popover showing network, PipeWire audio volume, brightness, Night Light, and profile toggles',
-    caption:
-      'Instant network, PipeWire volume, brightness, Night Light warmth, and power profile controls in one flyout.',
-  },
-  {
-    id: 'launcher',
-    tabLabel: 'App Launcher',
-    title: 'Keyboard-First Application Grid',
-    category: 'App Navigation',
-    repoSource: 'desktop/giri-space/launcher/',
-    image: '/screenshots/os/giri-launcher.webp',
-    alt: 'Giri Launcher overlay open with categorized Linux apps, search bar, and workspace pills',
-    caption:
-      'Instant application search across FreeDesktop categories with virtual workspace selectors and session controls.',
-  },
-  {
-    id: 'calendar',
-    tabLabel: 'Clock & Calendar',
-    title: 'Focused Time & Schedule Popover',
-    category: 'Panel Utility',
-    repoSource: 'desktop/giri-space/',
-    image: '/screenshots/os/giri-calendar.webp',
-    alt: 'Giri Space minimalist clock and calendar flyout popover',
-    caption:
-      'Compact top-bar calendar popover harmonized cleanly with dark session surfaces.',
+    id: 'giri-files',
+    tabLabel: 'Giri Files',
+    title: 'Giri Files in the live session',
+    category: 'Application · VM Capture',
+    repoSource: 'VirtualBox BIOS live session',
+    image: '/images/evidence/giri-files-live-bios.png',
+    alt: 'Giri Files open in the Giri OS BIOS VirtualBox live session',
+    caption: 'The evidence report notes mount-list clutter and a window sizing defect.',
   },
   {
     id: 'installer',
-    tabLabel: 'Live Installer',
-    title: 'Guided First-Boot Onboarding',
-    category: 'Setup & Calamares',
-    repoSource: 'installer/giri-installer/',
-    image: '/screenshots/os/giri-installer.webp',
-    alt: 'Giri OS graphical live installer welcome flow',
-    caption:
-      'Guided installer welcome experience currently undergoing live-build partition stabilization before public ISO.',
+    tabLabel: 'Calamares',
+    title: 'Installer welcome screen',
+    category: 'Installer · VM Capture',
+    repoSource: 'VirtualBox BIOS live session',
+    image: '/images/evidence/calamares-live-bios-welcome.png',
+    alt: 'Calamares welcome screen in a Giri OS BIOS VirtualBox live session',
+    caption: 'Installation did not complete: the VM did not meet the installer RAM threshold.',
   },
   {
-    id: 'lock-screen',
-    tabLabel: 'Lock Screen',
-    title: 'PAM-Authenticated Screen Lock',
-    category: 'Security',
-    repoSource: 'desktop/giri-space/shell/giri_lock.py',
-    image: '/screenshots/os/giri-lock-screen.webp',
-    alt: 'Giri OS lock screen displaying the official aerodynamic gradient G emblem',
-    caption:
-      'PAM authentication centering the official aerodynamic gradient G emblem across sleep and resume transitions.',
+    id: 'glasskit',
+    tabLabel: 'GiriGlassKit test',
+    title: 'GiriGlassKit component test',
+    category: 'Native Component · CI',
+    repoSource: 'Debian 12 Xvfb/GLX component test',
+    image: '/images/evidence/giri-glasskit-xvfb-validation.png',
+    alt: 'GiriGlassKit visual test window showing surface levels and compositor information',
+    caption: 'Controlled component test, not a screenshot of a booted Giri OS image.',
   },
 ];
 
@@ -108,11 +82,12 @@ export const ProductShowcaseSection: React.FC<ProductShowcaseSectionProps> = ({ 
       <div className="giri-container">
         <RevealSection className="mx-auto max-w-3xl text-center space-y-4">
           <h2 className="giri-section-title">
-            Easy from first boot.
+            Evidence from the current development build.
           </h2>
           <p className="giri-lead mx-auto max-w-2xl">
-            Navigate real Giri Space interfaces — captured directly from repository
-            builds without synthetic templates or mocked dashboards.
+            These captures show a VirtualBox live desktop, Giri Files, the installer welcome
+            screen and a separate GiriGlassKit CI test. They do not imply a completed install
+            or validated apps beyond the evidence shown.
           </p>
         </RevealSection>
 

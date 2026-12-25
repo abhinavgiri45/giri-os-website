@@ -11,7 +11,7 @@ console.log('\n[SEO Metadata & Structured Data Check]');
 
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
 assert(indexHtml.includes('https://giri-os.pages.dev/'), 'Canonical domain points to https://giri-os.pages.dev/');
-assert(indexHtml.includes('https://giri-os.pages.dev/og-image.png'), 'Open Graph image uses official /og-image.png');
+assert(indexHtml.includes('https://giri-os.pages.dev/images/evidence/giri-space-live-uefi.png'), 'Open Graph image uses the genuine live-session capture');
 assert(indexHtml.includes('application/ld+json'), 'JSON-LD structured data present in index.html');
 assert(indexHtml.includes('Abhinav Giri'), 'Person schema attribution present');
 assert(indexHtml.includes('GPL-3.0-or-later') || indexHtml.includes('gpl-3.0'), 'Accurate GPL-3.0 licensing present');
@@ -38,6 +38,10 @@ const expectedRoutes = [
   '/status',
   '/security',
   '/about',
+  '/desktop',
+  '/technology',
+  '/installation',
+  '/faq',
 ];
 
 for (const route of expectedRoutes) {

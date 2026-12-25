@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Layers, Plus, Terminal } from 'lucide-react';
-import { ROADMAP_MILESTONES } from '../../data/roadmap';
-import { RELEASE_STATUS } from '../../data/downloads';
 import { Modal } from '../Modal';
 import { StatusBadge } from '../StatusBadge';
 import { RevealSection, StaggerGrid, StaggerItem } from '../motion/MotionPrimitives';
@@ -25,37 +23,31 @@ interface PillarCardData {
 const PILLAR_CARDS: PillarCardData[] = [
   {
     id: 'stabilization',
-    tag: 'Genesis 0.1 Gate',
-    title: 'Stabilizing Before Shipping.',
-    subtitle: 'Public ISO images wait until hybrid UEFI/BIOS boot, PolicyKit & installer checks pass.',
-    image: '/screenshots/os/giri-installer.webp',
-    modalTitle: 'Giri OS 0.1 Genesis Release Blockers',
-    modalBody: RELEASE_STATUS.blockers,
+    tag: 'M1.5 VM evidence',
+    title: 'Live boot observed.',
+    subtitle: 'BIOS and UEFI live sessions were observed in VirtualBox; installation and physical hardware were not verified.',
+    modalTitle: 'Observed M1.5 validation',
+    modalBody: ['Debian 12 live sessions booted in VirtualBox under BIOS and UEFI.', 'Giri Files opened; layout defects were recorded.', 'Calamares opened, but installation stopped at the RAM check.', 'No public ISO or published checksum is available from this evidence.'],
     actionLabel: 'Inspect Release Status',
     actionPath: '/downloads',
   },
   {
     id: 'roadmap-progress',
-    tag: '6-Milestone Plan',
-    title: 'Built Openly in Stages.',
-    subtitle: 'Foundation & boot recovery complete; Phase 2 native C17/Qt 6 builds in standalone CMake.',
-    modalTitle: 'Verified Engineering Milestones',
-    modalBody: ROADMAP_MILESTONES.map((m) => `Milestone 0${m.id} (${m.status}): ${m.title} — ${m.summary}`),
+    tag: 'Open validation work',
+    title: 'Release remains on hold.',
+    subtitle: 'Installer, session-security, application and physical-hardware checks remain open.',
+    modalTitle: 'Current open work',
+    modalBody: ['Resolve live-session sudoers cleanup and account-switching findings.', 'Investigate Control Center startup delay and Giri Files layout defects.', 'Complete disk installation, first boot, account and persistence checks.', 'Run physical-hardware acceptance before publishing a supported-device matrix.'],
     actionLabel: 'View Full Roadmap',
     actionPath: '/roadmap',
   },
   {
     id: 'source-audits',
-    tag: 'GPL-3.0-or-later',
-    title: 'Inspect Every Commit.',
-    subtitle: 'All live-build scripts, Giri Space panels, and Phase 2 C17 libraries live openly on GitHub.',
-    image: '/wallpapers/giri-quantum.png',
-    modalTitle: 'Open-Source Verification & Security',
-    modalBody: [
-      'Every hook in build/live-build/, shell component in desktop/giri-space/, and C17/Qt 6 library in native/ is tracked in Git.',
-      'Zero unrequested background analytics or third-party cloud accounts.',
-      'Security concerns are triaged through GitHub Security Advisories on abhinavgiri45/giri-os.',
-    ],
+    tag: 'Source status',
+    title: 'More than one implementation layer.',
+    subtitle: 'The shell and utilities include Python; native C/C++ projects have separate validation.',
+    modalTitle: 'Source and validation scope',
+    modalBody: ['The current live session uses Debian, X11, Openbox, Picom and Python shell components.', 'C and C++ projects, including GiriGlassKit, exist in the source tree.', 'The component CI visual test is not an installed-system validation.', 'Project privacy intent is documented; no independent zero-telemetry audit is claimed.'],
     actionLabel: 'Developer Build Guide',
     actionPath: '/developers',
   },
@@ -64,28 +56,28 @@ const PILLAR_CARDS: PillarCardData[] = [
 const COMPARE_ROWS = [
   {
     label: 'Foundation',
-    leftVal: 'Debian 12 Bookworm + Linux 6.1 LTS',
-    rightVal: 'CMake v0.2.0 Workspace (C17 & C++20)',
+    leftVal: 'Debian 12 Bookworm + Linux 6.1.0-59-amd64 reported',
+    rightVal: 'Separate native C/C++ component projects',
   },
   {
     label: 'Interface Engine',
-    leftVal: 'Openbox + Picom + Python/GTK Shell',
-    rightVal: 'Qt 6 + GiriGlassKit (3 Adaptive Tiers)',
+    leftVal: 'X11 + Openbox + Picom + Python shell components',
+    rightVal: 'GiriGlassKit C++/Qt project; runtime integration not established',
   },
   {
     label: 'System APIs',
-    leftVal: 'Standard PolicyKit, D-Bus, XDG',
-    rightVal: 'Compiled libgirihw & libgirisys C17',
+    leftVal: 'Debian user-space services and session tools',
+    rightVal: 'Native C/C++ source; component tests only',
   },
   {
     label: 'Verification',
-    leftVal: 'Debian live-build & QEMU/VirtualBox',
-    rightVal: 'CTest & GoogleTest Automated Suite',
+    leftVal: 'BIOS and UEFI live boots observed in VirtualBox',
+    rightVal: 'Selected native component CI tests',
   },
   {
     label: 'Current Availability',
-    leftVal: 'Active Stabilization (ISO Target)',
-    rightVal: 'Standalone Source Tree (Post-0.1 .deb)',
+    leftVal: 'Development image; no public ISO',
+    rightVal: 'Separate source projects; integration status varies',
   },
 ];
 

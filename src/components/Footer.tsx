@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../data/navigation';
 import { RevealSection } from './motion/MotionPrimitives';
+import { InstagramIcon } from './InstagramIcon';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -44,9 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
 
               <p className="max-w-md text-sm leading-relaxed text-giri-secondary">
-                An independently engineered, Debian 12-based Linux desktop operating system featuring
-                the Giri Space desktop shell, Giri GlassKit, and open-source architecture developed on
-                GitHub.
+                An independent operating-system project built on Debian, with Giri Space as its desktop environment. Genesis 0.1 is in development; installation and physical-hardware validation remain open.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -61,6 +60,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     className="h-3.5 w-3.5 text-giri-accentText transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
+                </a>
+                <a href="https://www.instagram.com/giri.os.official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @giri.os.official (opens in a new tab)" className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-giri-border px-3.5 py-2 text-xs font-medium text-giri-secondary transition-colors hover:text-giri-text">
+                  <InstagramIcon className="h-4 w-4" /> @giri.os.official
                 </a>
                 <a
                   href="/docs"

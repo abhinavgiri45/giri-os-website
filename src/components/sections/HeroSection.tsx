@@ -100,9 +100,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               transition={{ duration: 0.55, delay: 0.3, ease: GIRI_EASE }}
               className="giri-lead max-w-md"
             >
-              An independently engineered, Debian 12-based Linux desktop OS pairing the
-              Giri Space workspace with native C17/Qt 6 GlassKit craftsmanship — built
-              openly without telemetry.
+              An independent operating-system project built on Debian, with Giri Space
+              as its desktop environment. The 0.1 Genesis live image boots in VirtualBox;
+              installation and physical-hardware support still need validation.
             </motion.p>
 
             {/* Stacked Action Buttons Inspired by Insta360 X6 Hero */}
@@ -148,6 +148,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                   className="h-3.5 w-3.5 fill-current text-giri-accentText transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
+              </a>
+              <a
+                href="https://www.instagram.com/giri.os.official/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 px-1 text-sm font-medium text-giri-accentText hover:underline"
+              >
+                Follow @giri.os.official
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </motion.div>
 
@@ -195,7 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                   <span className="h-2.5 w-2.5 rounded-full bg-giri-borderStrong opacity-45" />
                 </div>
                 <span className="truncate font-mono text-[11px] tracking-wider text-giri-muted">
-                  Giri Space Desktop · Live Build Capture
+                  Giri Space · VirtualBox UEFI live session · 25 Dec 2026
                 </span>
                 <span className="hidden sm:inline font-mono text-[11px] text-giri-accentText">
                   Debian 12 · x86_64
@@ -204,10 +213,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
               <div className="overflow-hidden rounded-xl border border-giri-border bg-black">
                 <img
-                  src="/screenshots/os/giri-space-desktop.webp"
-                  alt="Giri OS desktop showcasing the Giri Space top status panel, centered clock over the Horizon wallpaper, and floating dock"
-                  width={1366}
-                  height={768}
+                  src="/images/evidence/giri-space-live-uefi.png"
+                  alt="Giri Space desktop captured in a VirtualBox UEFI live session, showing the topbar, wallpaper and dock"
+                  width={1280}
+                  height={800}
                   fetchPriority="high"
                   className="block h-auto w-full object-cover"
                 />

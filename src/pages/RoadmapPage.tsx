@@ -1,79 +1,16 @@
 import React from 'react';
-import { CheckCircle2, Circle, Clock } from 'lucide-react';
-import { ROADMAP_MILESTONES, MilestoneStatus } from '../data/roadmap';
-import { PageHeader } from '../components/PageHeader';
-import { StatusBadge, BadgeTone } from '../components/StatusBadge';
-import { StaggerGrid, StaggerItem } from '../components/motion/MotionPrimitives';
+import { ArrowRight } from 'lucide-react';
 
-interface RoadmapPageProps {
-  onNavigate: (path: string) => void;
-}
+const groups = [
+  { title: 'Completed', note: 'Evidence-backed foundations', items: ['Debian 12 live-build image and BIOS/UEFI boot paths', 'VirtualBox M1.5 live boots under BIOS and UEFI', 'Giri Space shell, Openbox/Picom session and core desktop integration', 'Selected native C/C++ CI suites passed on the reported base commit'] },
+  { title: 'In progress', note: 'Release blockers and stabilization', items: ['Close live-session sudoers cleanup and account-switching security findings', 'Fix Giri Files mount-list and sizing defects; investigate Control Center startup delay', 'Complete Calamares disk installation, first boot, authentication and persistence checks', 'Run physical hardware acceptance and publish an accurate supported-device matrix'] },
+  { title: 'Planned', note: 'After current validation gates', items: ['Rebuild and validate a candidate after security fixes', 'Publish a release only after installation and hardware checks pass', 'Provide release notes and an exact checksum for the published image'] },
+  { title: 'Long-term vision', note: 'Direction, not a delivery commitment', items: ['Continue developing a coherent Giri Space desktop and native system tools', 'Expand application integration and device coverage as validation allows', 'Improve accessibility, personalization and recovery workflows'] },
+];
 
-const STATUS_TONE: Record<MilestoneStatus, BadgeTone> = {
-  Completed: 'emerald',
-  'In Stabilization': 'cyan',
-  'Phase 2 Native': 'blue',
-  Planned: 'slate',
-};
-
-export const RoadmapPage: React.FC<RoadmapPageProps> = ({ onNavigate }) => {
-  return (
-    <div className="bg-giri-bg theme-transition">
-      <PageHeader
-        eyebrow="Engineering Lifecycle"
-        title="Development Roadmap & Milestones"
-        description="Honest milestone visibility across Debian 12 live-build foundations, Genesis 0.1 stabilization criteria, standalone Phase 2 C17/Qt 6 components, and future Wayland research."
-        badgeText="Verified Repository State"
-        badgeTone="cyan"
-        onNavigate={onNavigate}
-      />
-
-      <section className="py-16 sm:py-24 bg-giri-bgSecondary theme-transition">
-        <StaggerGrid className="giri-container space-y-6">
-          {ROADMAP_MILESTONES.map((milestone) => (
-            <StaggerItem key={milestone.id}>
-              <article className="giri-panel-interactive p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-giri-accentText">
-                      Milestone {String(milestone.id).padStart(2, '0')} · {milestone.phase}
-                    </span>
-                  </div>
-                  <StatusBadge tone={STATUS_TONE[milestone.status]} text={milestone.status} />
-                </div>
-
-                <h2 className="mt-3 font-display text-2xl font-bold text-giri-text">
-                  {milestone.title}
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm sm:text-base leading-relaxed text-giri-secondary">
-                  {milestone.summary}
-                </p>
-
-                <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 border-t border-giri-border pt-5">
-                  {milestone.items.map((task) => (
-                    <li key={task.label} className="flex items-start gap-2.5 text-sm text-giri-secondary">
-                      {task.state === 'done' && (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
-                      )}
-                      {task.state === 'active' && (
-                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-giri-accentText" aria-hidden="true" />
-                      )}
-                      {task.state === 'pending' && (
-                        <Circle className="mt-0.5 h-4 w-4 shrink-0 text-giri-muted" aria-hidden="true" />
-                      )}
-                      <span>{task.label}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="mt-4 font-mono text-xs text-giri-muted">
-                  source: {milestone.repoReference}
-                </p>
-              </article>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
-      </section>
-    </div>
-  );
-};
+export const RoadmapPage: React.FC<{ navigate: (path: string) => void }> = ({ navigate }) => <section className="pt-28 pb-20">
+  <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><p className="text-xs font-semibold tracking-widest uppercase text-giri-blue dark:text-cyan-400">Development direction</p><h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tight text-giri-text">Roadmap</h1><p className="mt-5 max-w-3xl text-lg leading-relaxed text-giri-muted">This roadmap separates work that has evidence from release gates and longer-term direction. It does not promise dates.</p>
+    <div className="mt-10 grid md:grid-cols-2 gap-x-12 gap-y-10">{groups.map(group => <section key={group.title} className="border-t-2 border-giri-blue pt-4"><p className="text-xs tracking-widest uppercase text-giri-muted">{group.note}</p><h2 className="mt-2 text-2xl font-bold text-giri-text">{group.title}</h2><ul className="mt-4 space-y-3">{group.items.map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-giri-muted"><span className="text-giri-blue">•</span><span>{item}</span></li>)}</ul></section>)}</div>
+    <button onClick={() => navigate('/status')} className="mt-12 inline-flex items-center gap-2 text-sm font-semibold text-giri-blue hover:underline">See current validation status <ArrowRight size={16}/></button>
+  </div>
+</section>;

@@ -11,114 +11,40 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'giri-space-horizon',
-    title: 'Giri Space — Minimal Horizon Desktop',
+    id: 'giri-space-live-uefi',
+    title: 'Giri Space live desktop · UEFI',
     category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
-    resolution: '1366 × 768',
-    imageSrc: '/screenshots/os/giri-space-desktop.webp',
-    description:
-      'Giri Space live desktop featuring the top status panel, centered digital clock over Giri Horizon, and floating glass dock.',
-  },
-  {
-    id: 'giri-space-overview',
-    title: 'Giri Space — Complete Shell & Status Bar',
-    category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
-    resolution: '1366 × 768',
-    imageSrc: '/screenshots/os/giri-space-overview.webp',
-    description:
-      'Full desktop shell view showing system tray readouts, network status, active dock indicators, and clean workspace spacing.',
-  },
-  {
-    id: 'giri-launcher',
-    title: 'Giri Launcher — Application Drawer',
-    category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
-    resolution: '1366 × 768',
-    imageSrc: '/screenshots/os/giri-launcher.webp',
-    description:
-      'Keyboard-first application launcher with category filters, workspace selector, and quick session lock/power controls.',
-  },
-  {
-    id: 'giri-quick-settings',
-    title: 'Quick Settings Control Flyout',
-    category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
-    resolution: '1366 × 768',
-    imageSrc: '/screenshots/os/giri-quick-settings.webp',
-    description:
-      'Translucent top-bar quick settings flyout providing instant connectivity, PipeWire audio, Night Light, and profile toggles.',
-  },
-  {
-    id: 'giri-desktop-windows',
-    title: 'Giri Terminal & Giri Files Windows',
-    category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
-    resolution: '1024 × 640',
-    imageSrc: '/screenshots/os/giri-desktop-windows.webp',
-    description:
-      'Openbox window session displaying system inspection output (`giri-info`, Debian Bookworm x86_64) alongside Giri Files.',
-  },
-  {
-    id: 'giri-calendar',
-    title: 'Clock & Calendar Popover',
-    category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
-    resolution: '1366 × 768',
-    imageSrc: '/screenshots/os/giri-calendar.webp',
-    description:
-      'Minimal top panel calendar popover matching the dark midnight surface palette.',
-  },
-  {
-    id: 'giri-lock-screen',
-    title: 'Giri PAM Lock Screen',
-    category: 'Desktop Shell',
-    status: 'Verified OS Screenshot',
+    status: 'VirtualBox live session · 25 Dec 2026',
     resolution: '1280 × 800',
-    imageSrc: '/screenshots/os/giri-lock-screen.webp',
-    description:
-      'PAM-authenticated screen lock centering the official aerodynamic gradient G emblem above credential authentication.',
+    imageSrc: '/images/evidence/giri-space-live-uefi.png',
+    description: 'Genuine desktop capture from a VirtualBox UEFI live session. This is not an installed system.',
   },
   {
-    id: 'giri-store-ui',
-    title: 'Giri Store Application Catalog',
+    id: 'giri-files-live-bios',
+    title: 'Giri Files · BIOS live session',
     category: 'Applications & Installer',
-    status: 'In Development',
-    resolution: '1100 × 740',
-    imageSrc: '/screenshots/os/giri-store.webp',
-    description:
-      'Unified graphical front-end for Debian APT repositories and Flatpak applications.',
-  },
-  {
-    id: 'giri-bridge-ui',
-    title: 'Giri Bridge Prefix Manager',
-    category: 'Applications & Installer',
-    status: 'Experimental',
-    resolution: '1060 × 700',
-    imageSrc: '/screenshots/os/giri-bridge.webp',
-    description:
-      'Experimental Wine prefix configuration manager for desktop compatibility workflows.',
-  },
-  {
-    id: 'giri-mobile-ui',
-    title: 'Giri Mobile Input & Container Concept',
-    category: 'Applications & Installer',
-    status: 'Experimental Prototype',
-    resolution: '1100 × 740',
-    imageSrc: '/screenshots/os/giri-mobile.webp',
-    description:
-      'Prototype manager UI for exploring Waydroid container orchestration and desktop input mapping.',
-  },
-  {
-    id: 'giri-installer-ui',
-    title: 'Giri OS Live Installer Welcome',
-    category: 'Applications & Installer',
-    status: 'In Stabilization',
+    status: 'Opened in VirtualBox live session',
     resolution: '1280 × 800',
-    imageSrc: '/screenshots/os/giri-installer.webp',
-    description:
-      'Guided first-boot installer welcome flow built cleanly for midnight editorial legibility.',
+    imageSrc: '/images/evidence/giri-files-live-bios.png',
+    description: 'Giri Files opened in the BIOS VM. The evidence report notes mount-list clutter and a window sizing defect.',
+  },
+  {
+    id: 'calamares-live-bios',
+    title: 'Calamares installer welcome screen',
+    category: 'Applications & Installer',
+    status: 'Install not completed',
+    resolution: '1280 × 800',
+    imageSrc: '/images/evidence/calamares-live-bios-welcome.png',
+    description: 'Welcome screen from a BIOS live session. The VM did not meet the RAM threshold, so installation was not verified.',
+  },
+  {
+    id: 'giri-glasskit-ci',
+    title: 'GiriGlassKit · CI visual test',
+    category: 'Desktop Shell',
+    status: 'Debian 12 Xvfb/GLX component test',
+    resolution: '1920 × 1080',
+    imageSrc: '/images/evidence/giri-glasskit-xvfb-validation.png',
+    description: 'Controlled native component test. This is not a screenshot of a booted Giri OS image.',
   },
   {
     id: 'wallpaper-default-dark',
@@ -128,8 +54,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     resolution: '1280 × 720',
     imageSrc: '/wallpapers/giri-os-default-dark.png',
     downloadHref: '/wallpapers/giri-os-default-dark.png',
-    description:
-      'Default dark signature desktop backdrop tuned for Giri GlassKit translucent layers.',
+    description: 'Official Giri OS desktop wallpaper artwork.',
   },
   {
     id: 'wallpaper-horizon',
@@ -139,8 +64,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     resolution: '1280 × 720',
     imageSrc: '/wallpapers/giri-horizon.png',
     downloadHref: '/wallpapers/giri-horizon.png',
-    description:
-      'Atmospheric electric-blue and cyan orbital limb glow over deep midnight space.',
+    description: 'Official Giri OS desktop wallpaper artwork.',
   },
   {
     id: 'wallpaper-quantum',
@@ -150,8 +74,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     resolution: '1280 × 720',
     imageSrc: '/wallpapers/giri-quantum.png',
     downloadHref: '/wallpapers/giri-quantum.png',
-    description:
-      'Architectural midnight-navy geometric composition crafted for multi-monitor setups.',
+    description: 'Official Giri OS desktop wallpaper artwork.',
   },
   {
     id: 'wallpaper-default-light',
@@ -161,8 +84,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     resolution: '1280 × 720',
     imageSrc: '/wallpapers/giri-os-default-light.png',
     downloadHref: '/wallpapers/giri-os-default-light.png',
-    description:
-      'Clean frosted silver-blue companion backdrop from the official Giri branding pack.',
+    description: 'Official Giri OS desktop wallpaper artwork.',
   },
   {
     id: 'boot-plymouth',
@@ -171,8 +93,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     status: 'Boot Artwork',
     resolution: 'Vector Rasterized',
     imageSrc: '/images/plymouth/logo.png',
-    description:
-      'Boot splash emblem asset configured inside boot/plymouth/ for initramfs-to-session transition.',
+    description: 'Branding artwork configured for the project boot splash; not a boot-session screenshot.',
   },
   {
     id: 'boot-grub',
@@ -181,7 +102,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     status: 'Boot Artwork',
     resolution: 'HiDPI',
     imageSrc: '/images/grub/background.png',
-    description:
-      'High-contrast GRUB2 bootloader backdrop asset configured in boot/grub/themes/giri.',
+    description: 'Branding artwork configured for the project bootloader; not a boot-session screenshot.',
   },
 ];

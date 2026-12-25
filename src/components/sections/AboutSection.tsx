@@ -22,10 +22,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
               </h2>
 
               <p className="giri-lead mt-4 max-w-2xl">
-                Giri OS pairs Debian GNU/Linux dependability with calm spatial interfaces —
-                keeping telemetry out, preserving full open-source GPL-3.0-or-later code
-                visibility, and progressively advancing toward compiled C17 &amp; Qt 6
-                platform foundations.
+                Giri OS pairs a Debian foundation with a distinct desktop direction. The
+                project publishes its source openly and documents what has been built,
+                what remains under development, and what current VM testing has not verified.
               </p>
 
               <div className="pt-4 flex flex-wrap gap-3">
@@ -83,7 +82,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
 
                 <p className="text-sm leading-relaxed text-giri-secondary">
                   Responsible for Debian 12 distribution architecture, Giri Space shell
-                  direction, Giri GlassKit visual language, and transparent GitHub release
+                  direction, GiriGlassKit component work, and transparent GitHub release
                   governance.
                 </p>
 
@@ -114,7 +113,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
               A new way to experience computing.
             </h2>
             <p className="mx-auto max-w-xl text-sm sm:text-base text-giri-secondary">
-              Inspect the source code on GitHub, track Genesis 0.1 stabilization criteria, or review local live-build testing instructions.
+              Inspect the source, read the current validation notes, or follow project updates through the official Instagram profile.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
@@ -138,6 +137,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
               >
                 <span>Read Engineering Docs</span>
               </a>
+              <a href="https://www.instagram.com/giri.os.official/" target="_blank" rel="noopener noreferrer" className="giri-btn-ghost">Follow @giri.os.official <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
           </div>
         </RevealSection>
