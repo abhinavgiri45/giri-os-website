@@ -17,8 +17,9 @@ export interface PageSeoData {
 
 export const SITE_ORIGIN = 'https://giri-os.pages.dev';
 export const SITE_NAME = 'Giri OS';
-export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/logo/giri-os-logo.svg`;
+export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/evidence/giri-space-live-uefi.png`;
 export const GITHUB_REPO_URL = 'https://github.com/abhinavgiri45/giri-os';
+export const INSTAGRAM_URL = 'https://www.instagram.com/giri.os.official/';
 
 /**
  * Global Schema.org definitions
@@ -38,7 +39,8 @@ export const ORGANIZATION_SCHEMA = {
   logo: `${SITE_ORIGIN}/logo/giri-os-logo.svg`,
   sameAs: [
     GITHUB_REPO_URL,
-    'https://github.com/abhinavgiri45/giri-os-website'
+    'https://github.com/abhinavgiri45/giri-os-website',
+    INSTAGRAM_URL
   ],
   founder: { '@id': `${SITE_ORIGIN}/#founder` }
 };
@@ -49,7 +51,7 @@ export const WEBSITE_SCHEMA = {
   '@id': `${SITE_ORIGIN}/#website`,
   url: SITE_ORIGIN,
   name: 'Giri OS Official Website',
-  description: 'Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.',
+  description: 'Giri OS is an independent Debian-based operating system with the Giri Space desktop. A new way to experience computing.',
   publisher: { '@id': `${SITE_ORIGIN}/#organization` },
   inLanguage: 'en-US'
 };
@@ -63,7 +65,7 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   softwareVersion: '0.1 Genesis',
   description: 'An independent Linux-based operating system built upon Debian 12 Bookworm, Linux 6.1 LTS, and the Giri Space desktop shell.',
   url: SITE_ORIGIN,
-  license: 'https://opensource.org/licenses/MIT',
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
   publisher: { '@id': `${SITE_ORIGIN}/#organization` },
   offers: {
     '@type': 'Offer',
@@ -76,9 +78,21 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
  * Route-specific metadata registry
  */
 export const ROUTE_SEO: Record<string, PageSeoData> = {
+  '/desktop': {
+    title: 'Giri Space Desktop Environment | Giri OS', description: 'Explore Giri Space, the Giri OS desktop environment, with live VirtualBox evidence and clear implementation status.', keywords: 'Giri Space, Giri OS desktop, Openbox, Linux X11 desktop', canonical: `${SITE_ORIGIN}/desktop`, ogType: 'website', ogImage: `${SITE_ORIGIN}/images/evidence/giri-space-live-uefi.png`, structuredData: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Giri Space Desktop Environment', url: `${SITE_ORIGIN}/desktop` }
+  },
+  '/technology': {
+    title: 'Giri OS Architecture and Technology | Giri OS', description: 'Technical overview of Giri OS: Debian 12, Linux 6.1, X11, Openbox, Picom, Python shell components and C/C++ projects.', keywords: 'Giri OS architecture, Debian 12, Linux 6.1, Giri Space technology', canonical: `${SITE_ORIGIN}/technology`, ogType: 'article', ogImage: DEFAULT_OG_IMAGE, structuredData: { '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'Giri OS Architecture and Technology', url: `${SITE_ORIGIN}/technology` }
+  },
+  '/installation': {
+    title: 'Giri OS Installation Status and Guide | Giri OS', description: 'Current installation status for Giri OS 0.1 Genesis, including verified BIOS and UEFI live boots and unverified disk installation.', keywords: 'Giri OS installation, Giri OS ISO status, Calamares, VirtualBox', canonical: `${SITE_ORIGIN}/installation`, ogType: 'article', ogImage: `${SITE_ORIGIN}/images/evidence/calamares-live-bios-welcome.png`, structuredData: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Giri OS installation status and preparation', description: 'Current development status and safe evaluation guidance for Giri OS.' }
+  },
+  '/faq': {
+    title: 'Giri OS FAQ | Giri OS', description: 'Answers about Giri OS, Giri Space, architecture, applications, hardware, installation and development status.', keywords: 'Giri OS FAQ, Giri Space, Giri OS hardware, Giri OS source code', canonical: `${SITE_ORIGIN}/faq`, ogType: 'website', ogImage: DEFAULT_OG_IMAGE, structuredData: { '@context': 'https://schema.org', '@type': 'FAQPage', name: 'Giri OS FAQ', url: `${SITE_ORIGIN}/faq` }
+  },
   '/': {
     title: 'Giri OS — An Independent Linux Operating System',
-    description: 'Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.',
+    description: 'Giri OS is an independent Debian-based operating system with the Giri Space desktop. A new way to experience computing.',
     keywords: 'Giri OS, Giri Operating System, Giri OS Linux, Giri OS official website, Giri Space, Debian Linux, lightweight OS, open-source operating system',
     canonical: `${SITE_ORIGIN}/`,
     ogType: 'website',
@@ -95,7 +109,7 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
           '@id': `${SITE_ORIGIN}/#webpage`,
           url: `${SITE_ORIGIN}/`,
           name: 'Giri OS — Official Website',
-          description: 'Official website of Giri OS — an independent Linux-based operating system. ONE SYSTEM. INFINITE POSSIBILITIES.',
+          description: 'Giri OS is an independent Debian-based operating system with the Giri Space desktop. A new way to experience computing.',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
           about: { '@id': `${SITE_ORIGIN}/#software` }
         }
@@ -209,7 +223,7 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
   },
   '/features': {
     title: 'Giri OS Features & Desktop Subsystems | Official Architecture Guide',
-    description: 'Explore the modular architecture and desktop components of Giri OS: Giri Space shell, Giri Dock, Openbox window manager, live session, and zero telemetry.',
+    description: 'Explore Giri Space, its desktop shell, Giri Dock, Openbox window manager and the current live-session validation status.',
     keywords: 'Giri OS features, Giri Space, Linux desktop environment, lightweight window manager, Giri Dock, Linux subsystems, Giri OS capabilities',
     canonical: `${SITE_ORIGIN}/features`,
     ogType: 'website',
@@ -231,7 +245,7 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
           '@id': `${SITE_ORIGIN}/features#webpage`,
           url: `${SITE_ORIGIN}/features`,
           name: 'Giri OS Features & Desktop Subsystems',
-          description: 'Explore the modular architecture and desktop components of Giri OS: Giri Space shell, Giri Dock, Openbox window manager, live session, and zero telemetry.',
+          description: 'Explore Giri Space, its desktop shell, Giri Dock, Openbox window manager and the current live-session validation status.',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
         }
       ]
@@ -332,9 +346,9 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
     }
   },
   '/downloads': {
-    title: 'Download Giri OS ISO & Verification Checksums | Official Release',
-    description: 'Official download portal for Giri OS 0.1 Genesis ISO images. Verify SHA-256 cryptographic checksums, system requirements, and VirtualBox test guides.',
-    keywords: 'Giri OS download, download Giri OS ISO, Giri OS Genesis 0.1, Linux ISO download, Giri OS sha256 checksum, Giri OS system requirements',
+    title: 'Giri OS Downloads and Release Status',
+    description: 'Giri OS 0.1 Genesis has no public ISO download yet. Review the current release validation status and project links.',
+    keywords: 'Giri OS download status, Giri OS Genesis 0.1, Linux ISO release status',
     canonical: `${SITE_ORIGIN}/downloads`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
@@ -351,35 +365,6 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
             { '@type': 'ListItem', position: 2, name: 'Downloads', item: `${SITE_ORIGIN}/downloads` }
           ]
         },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'Where can I download Giri OS 0.1 Genesis?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Official ISO releases will be published to GitHub Releases once the Genesis 0.1 stabilization phase completes. Development builds are actively tested on branch feature/genesis-stabilization.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How do I verify the integrity of the Giri OS ISO download?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Compare the calculated SHA-256 hash using the command "sha256sum -c giri-os-0.1-genesis-amd64.iso.sha256" against the published checksum.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'What are the minimum system requirements for Giri OS?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Giri OS requires a 64-bit x86 dual-core processor (1.8 GHz+), 2 GB RAM (under 350MB idle usage), 20 GB free disk space, and UEFI or BIOS support.'
-              }
-            }
-          ]
-        }
       ]
     }
   },
@@ -535,9 +520,9 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
     }
   },
   '/security': {
-    title: 'Giri OS Security & Privacy Architecture | Zero Telemetry Guarantee',
-    description: 'Learn about Giri OS security architecture: zero telemetry, strict Debian provenance, cryptographic package validation, and minimal attack surface.',
-    keywords: 'Giri OS security, Linux privacy OS, zero telemetry Linux, Debian security, secure desktop OS, open-source security',
+    title: 'Giri OS Security and Privacy Status | Giri OS',
+    description: 'Review implemented Linux security foundations and unresolved findings from the Giri OS M1.5 virtual-machine audit.',
+    keywords: 'Giri OS security, Linux PAM, Debian security, Giri OS development status',
     canonical: `${SITE_ORIGIN}/security`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
@@ -558,7 +543,7 @@ export const ROUTE_SEO: Record<string, PageSeoData> = {
           '@id': `${SITE_ORIGIN}/security#webpage`,
           url: `${SITE_ORIGIN}/security`,
           name: 'Giri OS Security & Privacy Architecture',
-          description: 'Learn about Giri OS security architecture: zero telemetry, strict Debian provenance, cryptographic package validation, and minimal attack surface.',
+          description: 'Review implemented Linux security foundations and unresolved findings from the Giri OS M1.5 virtual-machine audit.',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
         }
       ]

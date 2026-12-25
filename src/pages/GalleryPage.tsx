@@ -102,13 +102,15 @@ export const GalleryPage: React.FC = () => {
                 <div className="relative aspect-[16/10] overflow-hidden bg-black/5 dark:bg-black/40 flex items-center justify-center">
                   <img
                     src={item.imageSrc}
-                    alt={`Giri OS Wallpaper / Visual — ${item.title}`}
+                    alt={`${item.title} — ${item.description}`}
                     loading="lazy"
                     decoding="async"
                     width={800}
                     height={500}
-                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                      item.id === 'theme-plymouth' ? 'object-contain max-h-[160px] p-4' : ''
+                    className={`w-full h-full transition-transform duration-300 ${
+                      item.category === 'Desktop' || item.category === 'Installer' || item.id === 'theme-plymouth'
+                        ? 'object-contain p-2'
+                        : 'object-cover group-hover:scale-105'
                     }`}
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">

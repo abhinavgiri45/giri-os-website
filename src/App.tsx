@@ -4,9 +4,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { ApplicationEcosystemPage } from './pages/ApplicationEcosystemPage';
-import { GiriBridgePage } from './pages/products/GiriBridgePage';
-import { GiriMobilePage } from './pages/products/GiriMobilePage';
-import { GiriStorePage } from './pages/products/GiriStorePage';
+import { ProductStatusPage } from './pages/products/ProductStatusPage';
 import { EditionsPage } from './pages/EditionsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { DownloadsPage } from './pages/DownloadsPage';
@@ -17,6 +15,7 @@ import { ChangelogPage } from './pages/ChangelogPage';
 import { StatusPage } from './pages/StatusPage';
 import { SecurityPage } from './pages/SecurityPage';
 import { AboutPage } from './pages/AboutPage';
+import { ReferencePage } from './pages/ReferencePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { updatePageSeo } from './utils/seo';
 
@@ -90,13 +89,13 @@ export const App: React.FC = () => {
       case '/features':
         return <FeaturesPage />;
       case '/features/application-ecosystem':
-        return <ApplicationEcosystemPage navigate={navigate} />;
+        return <ApplicationEcosystemPage />;
       case '/products/giri-bridge':
-        return <GiriBridgePage navigate={navigate} />;
+        return <ProductStatusPage product="bridge" />;
       case '/products/giri-mobile':
-        return <GiriMobilePage navigate={navigate} />;
+        return <ProductStatusPage product="mobile" />;
       case '/products/giri-store':
-        return <GiriStorePage navigate={navigate} />;
+        return <ProductStatusPage product="store" />;
       case '/editions':
         return <EditionsPage navigate={navigate} />;
       case '/gallery':
@@ -110,13 +109,21 @@ export const App: React.FC = () => {
       case '/roadmap':
         return <RoadmapPage navigate={navigate} />;
       case '/changelog':
-        return <ChangelogPage navigate={navigate} />;
+        return <ChangelogPage />;
       case '/status':
         return <StatusPage />;
       case '/security':
         return <SecurityPage />;
       case '/about':
         return <AboutPage navigate={navigate} />;
+      case '/desktop':
+        return <ReferencePage topic="desktop" />;
+      case '/technology':
+        return <ReferencePage topic="technology" />;
+      case '/installation':
+        return <ReferencePage topic="installation" />;
+      case '/faq':
+        return <ReferencePage topic="faq" />;
       default:
         return <NotFoundPage navigate={navigate} />;
     }

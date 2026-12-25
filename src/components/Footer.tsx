@@ -2,6 +2,7 @@ import React from 'react';
 import { FOOTER_SECTIONS } from '../data/navigation';
 import { Shield, Terminal, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
+import { InstagramIcon } from './InstagramIcon';
 
 interface FooterProps {
   navigate: (path: string) => void;
@@ -40,14 +41,17 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </div>
 
             <p className="text-xs font-bold tracking-widest text-giri-blue dark:text-cyan-400  mt-1">
-              ONE SYSTEM. INFINITE POSSIBILITIES.
+              A new way to experience computing.
             </p>
 
             <p className="text-xs text-giri-muted leading-relaxed max-w-sm">
-              An independent Linux-based operating system designed for refined simplicity, rock-solid Debian reliability, and high-performance computing without telemetry or clutter.
+              An independent operating-system project built on Debian, with Giri Space as its desktop environment. The project is in development, with current work and validation limits documented openly.
             </p>
 
             <div className="flex items-center gap-3 mt-2">
+              <a href="https://www.instagram.com/giri.os.official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @giri.os.official (opens in a new tab)" className="flex items-center gap-1.5 text-xs text-giri-muted hover:text-giri-blue px-3 py-1.5 rounded-full bg-giri-surface2 border border-giri-border transition-all">
+                <InstagramIcon className="w-3.5 h-3.5" /><span>@giri.os.official</span><ArrowUpRight className="w-3 h-3" />
+              </a>
               <a
                 href="https://github.com/abhinavgiri45/giri-os"
                 target="_blank"

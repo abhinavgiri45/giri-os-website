@@ -1,5 +1,5 @@
 # GIRI OS OFFICIAL WEBSITE — ROBOTS.TXT
-# https://girios.org/robots.txt
+# https://giri-os.pages.dev/robots.txt
 
 User-agent: *
 Allow: /

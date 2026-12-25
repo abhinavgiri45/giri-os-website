@@ -12,6 +12,26 @@ export interface GalleryItem {
 
 export const GIRI_GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: 'm15-giri-space-uefi', title: 'Giri Space Live Desktop', category: 'Desktop',
+    imageSrc: '/images/evidence/giri-space-live-uefi.png', isRealScreenshot: true,
+    label: 'Verified OS Asset', description: 'VirtualBox UEFI live desktop capture from the M1.5 evidence run (25 December 2026). BIOS and UEFI live boots were observed; this is not an installed-system capture.'
+  },
+  {
+    id: 'm15-giri-files-bios', title: 'Giri Files in the Live Session', category: 'Desktop',
+    imageSrc: '/images/evidence/giri-files-live-bios.png', isRealScreenshot: true,
+    label: 'Verified OS Asset', description: 'Giri Files opened in a VirtualBox BIOS live session. The evidence report notes mount-list clutter and window sizing defects.'
+  },
+  {
+    id: 'm15-calamares-welcome', title: 'Calamares Welcome', category: 'Installer',
+    imageSrc: '/images/evidence/calamares-live-bios-welcome.png', isRealScreenshot: true,
+    label: 'Verified OS Asset', description: 'Branded Calamares welcome screen in the BIOS VM. The installation did not complete because available RAM was below the installer threshold.'
+  },
+  {
+    id: 'ci-giri-glasskit', title: 'GiriGlassKit X11 Component Test', category: 'Desktop',
+    imageSrc: '/images/evidence/giri-glasskit-xvfb-validation.png', isRealScreenshot: true,
+    label: 'Verified OS Asset', description: 'A Debian 12 Xvfb/GLX CI visual capture of GiriGlassKit surface levels and compositor telemetry. It is a component test, not a booted Giri OS desktop.'
+  },
+  {
     id: 'wall-aurora',
     title: 'Aurora Horizon',
     category: 'Wallpapers',
